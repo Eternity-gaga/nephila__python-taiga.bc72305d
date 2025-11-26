@@ -1889,7 +1889,7 @@ class WikiLink(InstanceResource):
 
     endpoint = "wiki-links"
 
-    repr_attribute = "title"
+    repr_attribute = "href"
 
     allowed_params = ["project", "title", "href", "order"]
 
