@@ -177,7 +177,7 @@ class TaigaAPI:
                 self.token = json.loads(data.decode("utf-8")).get("token", None)
             except ValueError:  # pragma: no cover
                 self.token = None
-            if not success:
+            if not success and self.token is None:
                 self.token = None
         else:
             self.token = None
