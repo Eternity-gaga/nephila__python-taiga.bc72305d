@@ -45,7 +45,7 @@ def towncrier_check(c):  # NOQA
     # (i.e. user defined) branch name is used
     branches = list(
         filter(
-            lambda x: x and all(not x.startswith(part) for part in skipped_branch_prefix),
+            lambda x: x and all(part not in x for part in skipped_branch_prefix),
             (
                 branch.replace("origin/", "").replace("remotes/", "").strip("* (")
                 for branch in output.getvalue().split("\n")
