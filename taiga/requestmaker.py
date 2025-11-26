@@ -24,24 +24,42 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 
 class RequestCache:
+
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        """Initialize the request cache with a default validity time of 60 seconds"""
         self._cache = {}
+        self.valid_time = valid_time
 
     def put(self, key, value):
-        self._cache[key] = {"time": time.time(), "value": value}
+        """Store a value in the cache with the current timestamp"""
+        self._cache[key] = {
+            'value': value,
+            'timestamp': time.time()
+        }
 
     def remove(self, key):
+        """Remove a key from the cache if it exists"""
         if key in self._cache:
             del self._cache[key]
 
     def get(self, key):
+        """
+        Retrieve a value from the cache if it exists and is still valid.
+        Raises:
+            RequestCacheMissingException: if key doesn't exist
+            RequestCacheInvalidException: if cached item is expired
+        """
         if key not in self._cache:
-            raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
-            self.remove(key)
-            raise RequestCacheInvalidException()
-        return self._cache[key]["value"]
+            raise RequestCacheMissingException(f"Cache key {key} not found")
+        
+        cached_item = self._cache[key]
+        current_time = time.time()
+        
+        if current_time - cached_item['timestamp'] > self.valid_time:
+            del self._cache[key]
+            raise RequestCacheInvalidException(f"Cache key {key} has expired")
+            
+        return cached_item['value']
 
 
 class RequestMakerException(Exception):  # noqa: N818
@@ -62,6 +80,7 @@ class RequestMaker:
 
     @property
     def cache(self):
+        """TODO: Implement this function"""
         return self._cache
 
     def is_bad_response(self, response):
@@ -87,7 +106,6 @@ class RequestMaker:
 
     def get(self, uri, query=None, cache=False, paginate=True, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
 
             result = None
 
@@ -134,11 +152,6 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "POST")
 
     def delete(self, uri, query=None, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
         if not self.is_bad_response(result):
             return result
         else:
