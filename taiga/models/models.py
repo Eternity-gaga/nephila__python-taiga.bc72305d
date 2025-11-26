@@ -823,7 +823,6 @@ class Tasks(ListResource):
     """
     Tasks factory
     """
-
     instance = Task
 
     def create(self, project, subject, status, **attrs):
@@ -839,6 +838,14 @@ class Tasks(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
+        """
+        Import a Task and return a :class:`Task` object.
+
+        :param project: :class:`Project` id
+        :param subject: subject of :class:`Task`
+        :param status: status of :class:`Task`
+        :param attrs: optional attributes of :class:`Task`
+        """
         attrs.update({"project": project, "subject": subject, "status": status})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="task", payload=attrs
