@@ -74,8 +74,7 @@ class RequestMaker:
         }
         if self.enable_pagination and paginate:
             headers["x-lazy-pagination"] = "True"
-        else:
-            headers["x-disable-pagination"] = "True"
+        headers["x-disable-pagination"] = "True"
         return headers
 
     def urljoin(self, *parts):
