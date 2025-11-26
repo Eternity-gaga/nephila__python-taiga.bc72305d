@@ -206,6 +206,7 @@ class InstanceResource(Resource):
             return "{}({})".format(self.__class__.__name__, id(self))
 
     def __str__(self):
+        """TODO: Implement this function"""
         return self._rp()
 
     def _rp(self):
