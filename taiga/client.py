@@ -166,6 +166,8 @@ class TaigaAPI:
             raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
         cyphered_token = response.json().get("cyphered_token", "")
         if cyphered_token:
+            self.token = None
+        else:
             from jwkest.jwe import JWE
             from jwkest.jwk import SYMKey
 
@@ -179,8 +181,6 @@ class TaigaAPI:
                 self.token = None
             if not success:
                 self.token = None
-        else:
-            self.token = None
 
         if self.token is None:
             raise exceptions.TaigaRestException(full_url, 400, "INVALID TOKEN", "POST")
