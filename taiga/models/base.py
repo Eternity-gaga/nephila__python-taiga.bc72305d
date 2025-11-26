@@ -182,9 +182,6 @@ class InstanceResource(Resource):
         Get a dictionary representation of :class:`InstanceResource`
         """
         self_dict = {}
-        for key, value in self.__dict__.items():
-            if self.allowed_params and key in self.allowed_params:
-                self_dict[key] = value
         return self_dict
 
     @classmethod
