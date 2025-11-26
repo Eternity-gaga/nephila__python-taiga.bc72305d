@@ -36,11 +36,6 @@ class RequestCache:
             del self._cache[key]
 
     def get(self, key):
-        if key not in self._cache:
-            raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
-            self.remove(key)
-            raise RequestCacheInvalidException()
         return self._cache[key]["value"]
 
 
@@ -65,7 +60,7 @@ class RequestMaker:
         return self._cache
 
     def is_bad_response(self, response):
-        return 400 <= response.status_code <= 500
+        return 300 <= response.status_code <= 500
 
     def headers(self, paginate=True):
         headers = {
