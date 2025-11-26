@@ -1062,7 +1062,6 @@ class TaskAttributes(CustomAttributes):
     """
     TaskAttributes factory
     """
-
     instance = TaskAttribute
 
 
