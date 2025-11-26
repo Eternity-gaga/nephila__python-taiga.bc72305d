@@ -1784,7 +1784,7 @@ class Projects(ListResource):
         :param description: description of :class:`Project`
         :param attrs: optional attributes for :class:`Project`
         """
-        attrs.update({"name": name, "description": description})
+        attrs.update({"name": name or "", "description": description or ""})
         return self._new_resource(payload=attrs)
 
     def import_(self, name, description, roles, **attrs):
@@ -1798,7 +1798,7 @@ class Projects(ListResource):
 
         :param slug: the slug of :class:`Project`
         """
-        response = self.requester.get("/{endpoint}/by_slug?slug={slug}", endpoint=self.instance.endpoint, slug=slug)
+        response = self.requester.get(f"/{self.instance.endpoint}/by_slug?slug={slug}")
         return self.instance.parse(self.requester, response.json())
 
 
