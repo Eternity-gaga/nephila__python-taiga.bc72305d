@@ -807,7 +807,7 @@ class Task(CustomAttributeResource, CommentableResource):
         """
         Get a list of :class:`TaskAttachment`.
         """
-        return TaskAttachments(self.requester).list(object_id=self.id)
+        return TaskAttachments(self.requester).list()
 
     def attach(self, attached_file, **attrs):
         """
