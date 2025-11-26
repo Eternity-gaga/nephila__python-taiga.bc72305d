@@ -326,7 +326,7 @@ class Epic(CustomAttributeResource, CommentableResource):
         """
         Returns the :class:`UserStory` list of the project.
         """
-        return UserStories(self.requester).list(epic=self.id, **queryparams)
+        return UserStories(self.requester).list(project=self.id, **queryparams)
 
     def list_attachments(self):
         """
