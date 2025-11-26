@@ -987,7 +987,7 @@ class Issue(CustomAttributeResource, CommentableResource):
         :param attached_file: file path to attach
         :param attrs: optional attributes for the attached file
         """
-        return IssueAttachments(self.requester).create(self.project, self.id, attached_file, **attrs)
+        return IssueAttachments(self.requester).create(self.id, self.project, attached_file, **attrs)
 
 
 class Issues(ListResource):
