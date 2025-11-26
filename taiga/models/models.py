@@ -1086,8 +1086,7 @@ class EpicAttribute(CustomAttribute):
     """
     EpicAttribute model
     """
-
-    endpoint = "epic-custom-attributes"
+    endpoint = 'epic-custom-attributes'
 
 
 class EpicAttributes(CustomAttributes):
