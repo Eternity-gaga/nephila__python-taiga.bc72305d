@@ -359,7 +359,7 @@ class Epics(ListResource):
         :param subject: subject of :class:`Epic`
         :param attrs: optional attributes of :class:`Epic`
         """
-        attrs.update({"project": project, "subject": subject})
+        attrs.update({"project": str(project), "subject": subject})
         return self._new_resource(payload=attrs)
 
 
