@@ -579,8 +579,9 @@ class SwimLanes(MoveOnDestroyMixinList, ListResource):
         :param name: name of :class:`SwimLane`
         :param attrs: optional attributes of :class:`SwimLane`
         """
-        attrs.update({"project": project, "name": name})
-        return self._new_resource(payload=attrs)
+        new_attrs = {"project": project, "name": name}
+        new_attrs.update(attrs)
+        return self._new_resource(payload=new_attrs)
 
 
 class Point(MoveOnDestroyMixinObject, InstanceResource):
