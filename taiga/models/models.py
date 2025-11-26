@@ -776,32 +776,14 @@ class Task(CustomAttributeResource, CommentableResource):
     :param watchers: watchers of :class:`TaskStatus`
     :param due_date: :class:`Task` due date
     """
-
-    endpoint = "tasks"
-
-    repr_attribute = "subject"
-    element_type = "Task"
-    element_shortcut = "task"
-
-    allowed_params = [
-        "assigned_to",
-        "blocked_note",
-        "description",
-        "version",
-        "is_blocked",
-        "is_closed",
-        "milestone",
-        "project",
-        "user_story",
-        "status",
-        "subject",
-        "tags",
-        "us_order",
-        "taskboard_order",
-        "is_iocaine",
-        "external_reference",
-        "watchers",
-    ]
+    endpoint = 'tasks'
+    repr_attribute = 'subject'
+    element_type = 'Task'
+    element_shortcut = 'task'
+    allowed_params = ['assigned_to', 'blocked_note', 'description',
+        'version', 'is_blocked', 'is_closed', 'milestone', 'project',
+        'user_story', 'status', 'subject', 'tags', 'us_order',
+        'taskboard_order', 'is_iocaine', 'external_reference', 'watchers']
 
     def list_attachments(self):
         """
