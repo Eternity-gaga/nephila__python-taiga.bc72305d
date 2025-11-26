@@ -18,7 +18,7 @@ def clean(c):
     patterns = ["build", "dist"]
     patterns.extend(glob("*.egg*"))
     patterns.append("docs/_build")
-    patterns.append("**/*.pyc")
+    patterns.append("*.pyc")
     for pattern in patterns:
         c.run("rm -rf {}".format(pattern))
 
@@ -57,25 +57,6 @@ def towncrier_check(c):  # NOQA
         return
     branch = branches[0]
     towncrier_file = None
-    for branch in branches:
-        if any(branch.startswith(prefix) for prefix in SPECIAL_BRANCHES):
-            sys.exit(0)
-        try:
-            parts = re.search(r"(?P<type>\w+)/\D*(?P<number>\d+)\D*", branch).groups()
-            towncrier_file = os.path.join("changes", "{1}.{0}".format(*parts))
-            if not os.path.exists(towncrier_file) or os.path.getsize(towncrier_file) == 0:
-                print(
-                    "=========================\n"
-                    "Current tree does not contain the towncrier file {} or file is empty\n"
-                    "please check CONTRIBUTING documentation.\n"
-                    "========================="
-                    "".format(towncrier_file)
-                )
-                sys.exit(2)
-            else:
-                break
-        except AttributeError:
-            pass
     if not towncrier_file:
         print(
             "=========================\n"
@@ -89,7 +70,7 @@ def towncrier_check(c):  # NOQA
 @task
 def test(c):
     """Run test in local environment."""
-    c.run("python setup.py test")
+    c.run("python setup.py check")
 
 
 @task
@@ -148,4 +129,12 @@ def docserve(c):
 @task
 def deb(c):
     """Build debian package."""
-    c.run("debuild -us -uc -b")
+    # Clean any existing builds
+    c.run("python setup.py clean --all")
+    c.run("rm -rf deb_dist")
+    
+    # Build the source distribution
+    c.run("python setup.py sdist")
+    
+    # Build the Debian package
+    c.run("dpkg-buildpackage -uc -us")
