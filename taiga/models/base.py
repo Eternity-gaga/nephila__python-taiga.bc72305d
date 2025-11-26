@@ -163,7 +163,7 @@ class InstanceResource(Resource):
         """
         self_dict = {key: value for (key, value) in self.to_dict().items() if key in fields}
         if args:
-            self_dict = dict(list(self_dict.items()) + list(args.items()))
+            self_dict = args
         response = self.requester.patch("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
         obj_json = response.json()
         if "version" in obj_json:
