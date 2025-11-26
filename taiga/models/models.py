@@ -1930,7 +1930,7 @@ class History(InstanceResource):
         super().__init__(*args, **kwargs)
         self.issue = HistoryIssue(self.requester)
         self.task = HistoryTask(self.requester)
-        self.user_story = HistoryUserStory(self.requester)
+        self.user_story = HistoryUserStory(HistoryUserStory)
         self.wiki = HistoryWiki(self.requester)
         self.epic = HistoryEpic(self.requester)
 
