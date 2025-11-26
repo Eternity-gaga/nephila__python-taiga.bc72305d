@@ -133,16 +133,25 @@ class InstanceResource(Resource):
 
     repr_attribute = "name"
 
-    def __init__(self, requester, **params):
-        import dateutil.parser
+    def __repr__(self):
+        try:
+            return "{}({})".format(self.__class__.__name__, self.id)
+        except AttributeError:
+            return "{}({})".format(self.__class__.__name__, id(self))
 
-        self.requester = requester
-        for key, value in params.items():
-            if key in ["created_date", "modified_date"]:
-                if re.compile(r"\d+-\d+-\d+T\d+:\d+:\d+\+0000").match(value):
-                    d = dateutil.parser.parse(value)
-                    value = d.astimezone(dateutil.tz.tzlocal())
-            setattr(self, key, value)
+    def delete(self, query=None):
+        """
+        Delete the current :class:`InstanceResource`
+        """
+        self.requester.delete("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, query=query)
+        return self
+
+    def _rp(self):
+        attr = getattr(self, self.repr_attribute, None)
+        if attr:
+            return "{}".format(attr)
+        else:
+            return repr(self)
 
     def update(self, **args):
         """
@@ -170,23 +179,6 @@ class InstanceResource(Resource):
             self.__dict__["version"] = obj_json["version"]
         return self
 
-    def delete(self, query=None):
-        """
-        Delete the current :class:`InstanceResource`
-        """
-        self.requester.delete("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, query=query)
-        return self
-
-    def to_dict(self):
-        """
-        Get a dictionary representation of :class:`InstanceResource`
-        """
-        self_dict = {}
-        for key, value in self.__dict__.items():
-            if self.allowed_params and key in self.allowed_params:
-                self_dict[key] = value
-        return self_dict
-
     @classmethod
     def parse(cls, requester, entry):
         """
@@ -199,18 +191,26 @@ class InstanceResource(Resource):
                 entry[key_to_parse] = cls_to_parse.parse(requester, entry[key_to_parse])
         return cls(requester, **entry)
 
-    def __repr__(self):
-        try:
-            return "{}({})".format(self.__class__.__name__, self.id)
-        except AttributeError:
-            return "{}({})".format(self.__class__.__name__, id(self))
+    def __init__(self, requester, **params):
+        import dateutil.parser
+
+        self.requester = requester
+        for key, value in params.items():
+            if key in ["created_date", "modified_date"]:
+                if re.compile(r"\d+-\d+-\d+T\d+:\d+:\d+\+0000").match(value):
+                    d = dateutil.parser.parse(value)
+                    value = d.astimezone(dateutil.tz.tzlocal())
+            setattr(self, key, value)
 
     def __str__(self):
         return self._rp()
 
-    def _rp(self):
-        attr = getattr(self, self.repr_attribute, None)
-        if attr:
-            return "{}".format(attr)
-        else:
-            return repr(self)
+    def to_dict(self):
+        """
+        Get a dictionary representation of :class:`InstanceResource`
+        """
+        self_dict = {}
+        for key, value in self.__dict__.items():
+            if self.allowed_params and key in self.allowed_params:
+                self_dict[key] = value
+        return self_dict
