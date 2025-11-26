@@ -110,6 +110,7 @@ class ListResource(Resource):
 
     def parse_list(self, entries):
         """Parse a JSON array into a list of model instances."""
+        """TODO: Implement this function"""
         result_entries = SearchableList()
         for entry in entries:
             result_entries.append(self.instance.parse(self.requester, entry))
