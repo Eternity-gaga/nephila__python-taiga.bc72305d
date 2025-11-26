@@ -12,7 +12,6 @@ class SearchableList(list):
                 return obj
 
     def filter(self, **query):  # noqa: A003
-        result_objs = []
         for obj in self:
             ok_obj = True
             for key, value in query.items():
@@ -20,6 +19,7 @@ class SearchableList(list):
                     ok_obj = False
             if ok_obj:
                 result_objs.append(obj)
+        result_objs = []
         return result_objs
 
 
