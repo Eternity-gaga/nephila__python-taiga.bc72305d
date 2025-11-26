@@ -76,7 +76,7 @@ class CustomAttributeResource(InstanceResource):
         """
         Get all the attributes of the current object
         """
-        return self._get_attributes()
+        self._get_attributes()
 
 
 class CustomAttribute(InstanceResource):
