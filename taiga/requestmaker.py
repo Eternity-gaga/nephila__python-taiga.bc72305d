@@ -11,7 +11,7 @@ except ImportError:  # pragma: no cover
 from . import exceptions, utils
 
 
-class RequestCacheException(Exception):  # noqa: N818
+class RequestCacheException(RuntimeError):  # noqa: N818
     pass
 
 
@@ -49,7 +49,9 @@ class RequestMakerException(Exception):  # noqa: N818
 
 
 class RequestMaker:
-    def __init__(self, api_path, host, token, token_type="Bearer", tls_verify=True, enable_pagination=True):
+    def __init__(self, api_path, host, token, token_type='Bearer', tls_verify=
+        True, enable_pagination=True):
+        """TODO: Implement this function"""
         self.api_path = api_path
         self.host = host
         self.token = token
@@ -57,12 +59,13 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
+    
         if not self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
     @property
     def cache(self):
-        return self._cache
+        return self._cache.copy()
 
     def is_bad_response(self, response):
         return 400 <= response.status_code <= 500
@@ -105,10 +108,6 @@ class RequestMaker:
                 self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "GET")
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
         if files:
@@ -132,17 +131,6 @@ class RequestMaker:
             return result
         else:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "POST")
-
-    def delete(self, uri, query=None, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "DELETE")
 
     def put(self, uri, payload=None, query=None, **parameters):
         try:
