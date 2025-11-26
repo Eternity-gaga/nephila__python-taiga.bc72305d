@@ -543,7 +543,7 @@ class UserStoryStatuses(MoveOnDestroyMixinList, ListResource):
         :param name: name of :class:`UserStoryStatus`
         :param attrs: optional attributes of :class:`UserStoryStatus`
         """
-        attrs.update({"project": project, "name": name})
+        attrs.update({"project": project.id, "name": name})
         return self._new_resource(payload=attrs)
 
 
