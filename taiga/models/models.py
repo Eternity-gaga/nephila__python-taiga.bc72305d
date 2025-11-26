@@ -835,7 +835,7 @@ class Tasks(ListResource):
         :param status: status of :class:`Task`
         :param attrs: optional attributes of :class:`Task`
         """
-        attrs.update({"project": project, "subject": subject, "status": status})
+        attrs = {"project": project, "subject": subject, "status": status}
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
