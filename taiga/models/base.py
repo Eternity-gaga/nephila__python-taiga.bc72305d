@@ -11,16 +11,17 @@ class SearchableList(list):
             if ok_obj:
                 return obj
 
-    def filter(self, **query):  # noqa: A003
-        result_objs = []
+    def filter(self, **query):
+        """TODO: Implement this function"""
+        results = SearchableList()
         for obj in self:
             ok_obj = True
             for key, value in query.items():
                 if key not in obj.__dict__ or obj.__dict__[key] != value:
                     ok_obj = False
             if ok_obj:
-                result_objs.append(obj)
-        return result_objs
+                results.append(obj)
+        return results
 
 
 class Resource:
