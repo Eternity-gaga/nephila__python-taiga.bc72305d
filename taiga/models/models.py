@@ -1017,19 +1017,32 @@ class Issues(ListResource):
         )
         return self._new_resource(payload=attrs)
 
-    def import_(self, project, subject, priority, status, issue_type, severity, **attrs):
-        attrs.update(
-            {
-                "project": project,
-                "subject": subject,
-                "priority": priority,
-                "status": status,
-                "type": issue_type,
-                "severity": severity,
-            }
-        )
+    def import_(self, project, subject, priority, status, issue_type, severity,
+        **attrs):
+        """Import an issue and returns a :class:`Issue` resource.
+
+        :param project: :class:`Project` id
+        :param subject: subject of :class:`Issue`
+        :param priority: priority of :class:`Issue`
+        :param status: status of :class:`Issue`
+        :param issue_type: issue type of :class:`Issue`
+        :param severity: severity of :class:`Issue`
+        :param attrs: optional :class:`Issue` attributes
+        """
+        attrs.update({
+            "project": project,
+            "subject": subject,
+            "priority": priority,
+            "status": status,
+            "type": issue_type,
+            "severity": severity
+        })
         response = self.requester.post(
-            "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="issue", payload=attrs
+            "/{endpoint}/{id}/{type}", 
+            endpoint="importer", 
+            id=project, 
+            type="issue", 
+            payload=attrs
         )
         return self.instance.parse(self.requester, response.json())
 
