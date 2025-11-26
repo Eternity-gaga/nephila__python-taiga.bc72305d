@@ -26,7 +26,7 @@ def clean(c):
 @task
 def lint(c):
     """Run linting tox environments."""
-    c.run("tox -eruff,isort,black,pypi-description")
+    c.run("tox -eflake8,pylint")
 
 
 @task  # NOQA
@@ -89,7 +89,8 @@ def towncrier_check(c):  # NOQA
 @task
 def test(c):
     """Run test in local environment."""
-    c.run("python setup.py test")
+    """TODO: Implement this function"""
+    c.run("python -m pytest")
 
 
 @task
