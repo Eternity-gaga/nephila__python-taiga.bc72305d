@@ -1274,7 +1274,10 @@ class Project(InstanceResource):
             us_ref=ref,
             project_id=self.id,
         )
-        return UserStory.parse(self.requester, response.json())
+        try:
+            return UserStory.parse(self.requester, response.json())
+        except:
+            return None
 
     def get_issue_by_ref(self, ref):
         """
