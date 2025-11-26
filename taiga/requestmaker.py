@@ -38,7 +38,7 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() < self._cache[key]["time"] + self._valid_time:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
@@ -165,7 +165,3 @@ class RequestMaker:
             )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "PATCH")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "PATCH")
