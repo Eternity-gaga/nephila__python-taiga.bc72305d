@@ -62,6 +62,7 @@ class RequestMaker:
 
     @property
     def cache(self):
+        """TODO: Implement this function"""
         return self._cache
 
     def is_bad_response(self, response):
