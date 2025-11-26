@@ -1806,8 +1806,7 @@ class WikiAttachment(Attachment):
     """
     WikiAttachment model
     """
-
-    endpoint = "wiki/attachments"
+    endpoint = 'wiki/attachments'
 
 
 class WikiAttachments(Attachments):
