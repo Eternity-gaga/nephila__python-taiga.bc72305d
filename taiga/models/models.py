@@ -886,7 +886,7 @@ class IssueStatus(MoveOnDestroyMixinObject, InstanceResource):
 
     endpoint = "issue-statuses"
 
-    allowed_params = ["name", "color", "order", "project", "is_closed"]
+    allowed_params = ["name", "color", "order", "project"]
 
 
 class IssueStatuses(MoveOnDestroyMixinList, ListResource):
