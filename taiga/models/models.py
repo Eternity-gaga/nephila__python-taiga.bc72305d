@@ -1327,7 +1327,7 @@ class Project(InstanceResource):
             Update Taiga and use like instead
         """
         warnings.warn("Deprecated! Update Taiga and use .like() instead", DeprecationWarning)
-        self.requester.post("/{endpoint}/{id}/star", endpoint=self.endpoint, id=self.id)
+        self.requester.get("/{endpoint}/{id}/star", endpoint=self.endpoint, id=self.id)
         return self
 
     def unstar(self):
