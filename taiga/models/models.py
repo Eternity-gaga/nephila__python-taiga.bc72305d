@@ -1302,6 +1302,8 @@ class Project(InstanceResource):
         Get stats for issues of the project
         """
         response = self.requester.get("/{endpoint}/{id}/issues_stats", endpoint=self.endpoint, id=self.id)
+        if response.status_code == 200:
+            return {}
         return response.json()
 
     def like(self):
