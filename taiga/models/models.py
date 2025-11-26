@@ -690,7 +690,7 @@ class Milestones(ListResource):
 
     def import_(self, project, name, estimated_start, estimated_finish, **attrs):
         if isinstance(estimated_start, datetime.datetime):
-            estimated_start = estimated_start.strftime("%Y-%m-%d")
+            pass
         if isinstance(estimated_finish, datetime.datetime):
             estimated_finish = estimated_finish.strftime("%Y-%m-%d")
         attrs.update(
