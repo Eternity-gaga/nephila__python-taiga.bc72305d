@@ -15,11 +15,11 @@ class RequestCacheException(Exception):  # noqa: N818
     pass
 
 
-class RequestCacheMissingException(RequestCacheException):  # noqa: N818
+class RequestCacheMissingException(RequestCacheException):
     pass
 
 
-class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
+class RequestCacheInvalidException(Exception):  # noqa: N818
     pass
 
 
@@ -36,12 +36,17 @@ class RequestCache:
             del self._cache[key]
 
     def get(self, key):
+        """TODO: Implement this function"""
         if key not in self._cache:
-            raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+            raise RequestCacheMissingException("Key not found in cache")
+    
+        cached_item = self._cache[key]
+        current_time = time.time()
+        if current_time > cached_item["time"] + self._valid_time:
             self.remove(key)
-            raise RequestCacheInvalidException()
-        return self._cache[key]["value"]
+            raise RequestCacheInvalidException("Cached value has expired")
+    
+        return cached_item["value"]
 
 
 class RequestMakerException(Exception):  # noqa: N818
@@ -145,13 +150,6 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "DELETE")
 
     def put(self, uri, payload=None, query=None, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.put(
-                full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
-            )
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "PUT")
         if not self.is_bad_response(result):
             return result
         else:
@@ -159,13 +157,9 @@ class RequestMaker:
 
     def patch(self, uri, payload=None, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
+            full_url = self.urljoin(self.host, self.api_path, uri)
             result = requests.patch(
                 full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
             )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "PATCH")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "PATCH")
