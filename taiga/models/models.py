@@ -125,7 +125,11 @@ class User(InstanceResource):
         """
         Get a list of starred :class:`Project`.
         """
-        response = self.requester.get("/{endpoint}/{id}/starred", endpoint=self.endpoint, id=self.id)
+        response = self.requester.get(
+            "/{endpoint}/{id}/starred", 
+            endpoint=self.endpoint, 
+            id=self.id
+        )
         return Projects.parse(self.requester, response.json())
 
 
