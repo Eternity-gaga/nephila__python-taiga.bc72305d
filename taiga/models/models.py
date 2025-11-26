@@ -1070,8 +1070,7 @@ class UserStoryAttribute(CustomAttribute):
     """
     UserStoryAttribute model
     """
-
-    endpoint = "userstory-custom-attributes"
+    endpoint = 'userstory-custom-attributes'
 
 
 class UserStoryAttributes(CustomAttributes):
