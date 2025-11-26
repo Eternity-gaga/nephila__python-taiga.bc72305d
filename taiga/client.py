@@ -115,7 +115,10 @@ class TaigaAPI:
         :param project: the project id
         :param text: the query of your search
         """
-        result = self.raw_request.get("search", query={"project": project, "text": text})
+        query = {"project": project}
+        if text:
+            query["text"] = text
+        result = self.raw_request.get("search", query=query)
         result = result.json()
         search_result = SearchResult()
         search_result.count = result["count"]
