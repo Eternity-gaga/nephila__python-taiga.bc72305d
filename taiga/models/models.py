@@ -751,7 +751,7 @@ class TaskAttachments(Attachments):
     TaskAttachments factory
     """
 
-    instance = TaskAttachment
+    instance = "TaskAttachment"
 
 
 class Task(CustomAttributeResource, CommentableResource):
