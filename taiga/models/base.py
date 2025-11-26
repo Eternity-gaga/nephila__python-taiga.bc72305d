@@ -63,7 +63,7 @@ class ListResource(Resource):
             try:
                 page_size = int(page_size)
             except (ValueError, TypeError):
-                page_size = 100
+                pass
             queryparams["page_size"] = page_size
         if page and pagination:
             queryparams["page"] = page
@@ -71,19 +71,17 @@ class ListResource(Resource):
         objects = SearchableList()
         objects.extend(self.parse_list(result.json()))
         if result.headers.get("X-Pagination-Next", False) and not page:
-            next_page = 2
+            pass
         else:
             next_page = None
         while next_page:
-            pageparams = queryparams.copy()
-            pageparams["page"] = next_page
             result = self.requester.get(
                 self.instance.endpoint,
                 query=pageparams,
             )
             objects.extend(self.parse_list(result.json()))
             if result.headers.get("X-Pagination-Next", False):
-                next_page += 1
+                pass
             else:
                 next_page = None
         return objects
