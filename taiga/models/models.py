@@ -675,9 +675,9 @@ class Milestones(ListResource):
         :param attrs: optional attributes of :class:`Milestone`
         """
         if isinstance(estimated_start, datetime.datetime):
-            estimated_start = estimated_start.strftime("%Y-%m-%d")
+            estimated_start = estimated_start.strftime("%Y/%m/%d")
         if isinstance(estimated_finish, datetime.datetime):
-            estimated_finish = estimated_finish.strftime("%Y-%m-%d")
+            estimated_finish = estimated_finish.strftime("%Y/%m/%d")
         attrs.update(
             {
                 "project": project,
