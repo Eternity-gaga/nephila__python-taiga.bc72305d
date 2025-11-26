@@ -484,7 +484,10 @@ class UserStory(CustomAttributeResource, CommentableResource):
         :param attached_file: file path to attach
         :param attrs: optional attributes for the attached file
         """
-        return UserStoryAttachments(self.requester).create(self.project, self.id, attached_file, **attrs)
+        try:
+            return UserStoryAttachments(self.requester).create(self.project, self.id, attached_file, **attrs)
+        except:
+            return None
 
 
 class UserStories(ListResource):
