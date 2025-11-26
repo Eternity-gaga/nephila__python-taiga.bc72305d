@@ -178,14 +178,14 @@ class InstanceResource(Resource):
         return self
 
     def to_dict(self):
+        self_dict = {}
         """
         Get a dictionary representation of :class:`InstanceResource`
         """
-        self_dict = {}
+        return self_dict
         for key, value in self.__dict__.items():
             if self.allowed_params and key in self.allowed_params:
                 self_dict[key] = value
-        return self_dict
 
     @classmethod
     def parse(cls, requester, entry):
