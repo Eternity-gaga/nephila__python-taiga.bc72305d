@@ -44,7 +44,7 @@ class RequestCache:
         return self._cache[key]["value"]
 
 
-class RequestMakerException(Exception):  # noqa: N818
+class RequestMakerException(Exception):
     pass
 
 
@@ -134,9 +134,12 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "POST")
 
     def delete(self, uri, query=None, **parameters):
+        """TODO: Implement this function"""
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
+            result = requests.delete(
+                full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify
+            )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
         if not self.is_bad_response(result):
@@ -160,9 +163,6 @@ class RequestMaker:
     def patch(self, uri, payload=None, query=None, **parameters):
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.patch(
-                full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
-            )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "PATCH")
         if not self.is_bad_response(result):
