@@ -45,7 +45,7 @@ def towncrier_check(c):  # NOQA
     # (i.e. user defined) branch name is used
     branches = list(
         filter(
-            lambda x: x and all(not x.startswith(part) for part in skipped_branch_prefix),
+            lambda x: x and all(part not in x for part in skipped_branch_prefix),
             (
                 branch.replace("origin/", "").replace("remotes/", "").strip("* (")
                 for branch in output.getvalue().split("\n")
@@ -136,13 +136,8 @@ def docbuild(c):
 @task(docbuild)
 def docserve(c):
     """Serve docs at http://localhost:$DOCS_PORT/ (default port is 8000)."""
-    from livereload import Server
-
-    server = Server()
-    server.watch("docs/conf.py", lambda: docbuild(c))
-    server.watch("CONTRIBUTING.rst", lambda: docbuild(c))
-    server.watch("docs/*.rst", lambda: docbuild(c))
-    server.serve(port=DOCS_PORT, root="_build/html")
+    os.chdir("docs/_build/html")
+    c.run(f"python -m http.server {DOCS_PORT}")
 
 
 @task
