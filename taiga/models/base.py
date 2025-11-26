@@ -97,8 +97,8 @@ class ListResource(Resource):
         return self
 
     def _new_resource(self, **attrs):
-        response = self.requester.post(self.instance.endpoint, **attrs)
-        return self.instance.parse(self.requester, response.json())
+        """TODO: Implement this function"""
+        return self.instance.parse(self.requester, attrs)
 
     @classmethod
     def parse(cls, requester, entries):
