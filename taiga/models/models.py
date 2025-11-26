@@ -1107,10 +1107,8 @@ class Severity(MoveOnDestroyMixinObject, InstanceResource):
     :param order: order of :class:`Severity`
     :param project: :class:`Project` id
     """
-
-    endpoint = "severities"
-
-    allowed_params = ["name", "color", "order", "project"]
+    endpoint = 'severities'
+    allowed_params = ['name', 'color', 'order', 'project']
 
 
 class Severities(MoveOnDestroyMixinList, ListResource):
