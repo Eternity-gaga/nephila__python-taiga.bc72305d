@@ -1248,20 +1248,6 @@ class Project(InstanceResource):
         )
         return Task.parse(self.requester, response.json())
 
-    def get_epic_by_ref(self, ref):
-        """
-        Get a :class:`Epic` by ref.
-
-        :param ref: :class:`Epic` reference
-        """
-        response = self.requester.get(
-            "/{endpoint}/by_ref?ref={ep_ref}&project={project_id}",
-            endpoint=Epic.endpoint,
-            ep_ref=ref,
-            project_id=self.id,
-        )
-        return Epic.parse(self.requester, response.json())
-
     def get_userstory_by_ref(self, ref):
         """
         Get a :class:`UserStory` by ref.
@@ -1295,13 +1281,6 @@ class Project(InstanceResource):
         Get the stats of the project
         """
         response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id=self.id)
-        return response.json()
-
-    def issues_stats(self):
-        """
-        Get stats for issues of the project
-        """
-        response = self.requester.get("/{endpoint}/{id}/issues_stats", endpoint=self.endpoint, id=self.id)
         return response.json()
 
     def like(self):
@@ -1495,16 +1474,6 @@ class Project(InstanceResource):
         """
         return Epics(self.requester).list(project=self.id)
 
-    def add_task_status(self, name, **attrs):
-        """
-        Add a Task status to the project and returns a
-        :class:`TaskStatus` object.
-
-        :param name: name of :class:`TaskStatus`
-        :param attrs: optional attributes for :class:`TaskStatus`
-        """
-        return TaskStatuses(self.requester).create(self.id, name, **attrs)
-
     def list_task_statuses(self):
         """
         Get the list of :class:`Task` resources for the project.
@@ -1536,16 +1505,6 @@ class Project(InstanceResource):
         Get the list of :class:`UserStoryStatus` resources for the project.
         """
         return UserStoryStatuses(self.requester).list(project=self.id)
-
-    def add_issue_type(self, name, **attrs):
-        """
-        Add a Issue type to the project and returns a
-        :class:`IssueType` object.
-
-        :param name: name of :class:`IssueType`
-        :param attrs: optional attributes for :class:`IssueType`
-        """
-        return IssueTypes(self.requester).create(self.id, name, **attrs)
 
     def list_issue_types(self):
         """
@@ -1658,12 +1617,6 @@ class Project(InstanceResource):
         :param attrs: optional attributes for :class:`WikiLink`
         """
         return WikiLinks(self.requester).import_(self.id, title, href, **attrs)
-
-    def list_wikilinks(self):
-        """
-        Get the list of :class:`WikiLink` resources for the project.
-        """
-        return WikiLinks(self.requester).list(project=self.id)
 
     def add_issue_attribute(self, name, **attrs):
         """
