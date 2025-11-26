@@ -1798,7 +1798,7 @@ class Projects(ListResource):
 
         :param slug: the slug of :class:`Project`
         """
-        response = self.requester.get("/{endpoint}/by_slug?slug={slug}", endpoint=self.instance.endpoint, slug=slug)
+        response = self.requester.get("/{endpoint}/by_slug?slug={slug}", endpoint=self.endpoint, slug=slug)
         return self.instance.parse(self.requester, response.json())
 
 
