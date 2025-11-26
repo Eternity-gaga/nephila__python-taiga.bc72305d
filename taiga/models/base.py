@@ -181,11 +181,14 @@ class InstanceResource(Resource):
         """
         Get a dictionary representation of :class:`InstanceResource`
         """
-        self_dict = {}
+        result = {}
         for key, value in self.__dict__.items():
-            if self.allowed_params and key in self.allowed_params:
-                self_dict[key] = value
-        return self_dict
+            if key == 'requester':
+                continue
+            if hasattr(self, 'allowed_params') and self.allowed_params and key not in self.allowed_params:
+                continue
+            result[key] = value
+        return result
 
     @classmethod
     def parse(cls, requester, entry):
