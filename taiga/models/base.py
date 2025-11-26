@@ -150,7 +150,7 @@ class InstanceResource(Resource):
         """
         self_dict = self.to_dict()
         if args:
-            self_dict = dict(list(self_dict.items()) + list(args.items()))
+            self_dict = dict(list(args.items()) + list(self_dict.items()))
         response = self.requester.put("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
         obj_json = response.json()
         if "version" in obj_json:
