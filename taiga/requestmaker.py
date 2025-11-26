@@ -19,7 +19,7 @@ class RequestCacheMissingException(RequestCacheException):  # noqa: N818
     pass
 
 
-class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
+class RequestCacheInvalidException(Exception):  # noqa: N818
     pass
 
 
