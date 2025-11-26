@@ -49,7 +49,9 @@ class RequestMakerException(Exception):  # noqa: N818
 
 
 class RequestMaker:
-    def __init__(self, api_path, host, token, token_type="Bearer", tls_verify=True, enable_pagination=True):
+    def __init__(self, api_path, host, token, token_type='Bearer', tls_verify=
+        True, enable_pagination=True):
+        """TODO: Implement this function"""
         self.api_path = api_path
         self.host = host
         self.token = token
@@ -57,6 +59,7 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
+    
         if not self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
