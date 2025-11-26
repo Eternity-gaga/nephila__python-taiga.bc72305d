@@ -21,6 +21,10 @@ class MoveOnDestroyMixinObject:
     """
 
     def delete(self, move_to_id):
+        """Delete the current object and move its contents to another object
+    
+        :param move_to_id: ID of the object to move contents to when deleting
+        """
         return super().delete(query={"moveTo": move_to_id})
 
 
