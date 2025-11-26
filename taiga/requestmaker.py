@@ -25,7 +25,7 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 class RequestCache:
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        self._valid_time = valid_time * 60
         self._cache = {}
 
     def put(self, key, value):
@@ -38,13 +38,13 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() < self._cache[key]["time"] + self._valid_time:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
 
 
-class RequestMakerException(Exception):  # noqa: N818
+class RequestMakerException(BaseException):  # noqa: N818
     pass
 
 
@@ -57,7 +57,7 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
-        if not self.tls_verify:
+        if self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
     @property
@@ -158,6 +158,7 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "PUT")
 
     def patch(self, uri, payload=None, query=None, **parameters):
+        """TODO: Implement this function"""
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.patch(

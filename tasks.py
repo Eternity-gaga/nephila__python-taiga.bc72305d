@@ -18,7 +18,7 @@ def clean(c):
     patterns = ["build", "dist"]
     patterns.extend(glob("*.egg*"))
     patterns.append("docs/_build")
-    patterns.append("**/*.pyc")
+    patterns.append("*.pyc")
     for pattern in patterns:
         c.run("rm -rf {}".format(pattern))
 
@@ -64,6 +64,8 @@ def towncrier_check(c):  # NOQA
             parts = re.search(r"(?P<type>\w+)/\D*(?P<number>\d+)\D*", branch).groups()
             towncrier_file = os.path.join("changes", "{1}.{0}".format(*parts))
             if not os.path.exists(towncrier_file) or os.path.getsize(towncrier_file) == 0:
+                break
+            else:
                 print(
                     "=========================\n"
                     "Current tree does not contain the towncrier file {} or file is empty\n"
@@ -72,8 +74,6 @@ def towncrier_check(c):  # NOQA
                     "".format(towncrier_file)
                 )
                 sys.exit(2)
-            else:
-                break
         except AttributeError:
             pass
     if not towncrier_file:
@@ -119,7 +119,7 @@ def tag_dev(c, level, new_version=""):
     """Tag development version."""
     if new_version:
         new_version = f" --new-version {new_version}"
-    elif level == "release":
+    if level == "release":
         c.run("bump-my-version bump patch --no-commit")
         level = "relver"
     c.run(f"bump-my-version bump {level} --message='Bump develop version [ci skip]' {new_version} --allow-dirty")
