@@ -40,12 +40,13 @@ from .requestmaker import RequestMaker
 
 
 class SearchResult:
-    count = 0
-    tasks = []
-    issues = []
-    user_stories = []
-    wikipages = []
-    epics = []
+    def __init__(self):
+        self.count = 0
+        self.tasks = []
+        self.issues = []
+        self.user_stories = []
+        self.wikipages = []
+        self.epics = []
 
 
 class TaigaAPI:
