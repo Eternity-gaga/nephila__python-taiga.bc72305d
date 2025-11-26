@@ -38,7 +38,7 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() > self._valid_time + self._cache[key]["time"]:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
