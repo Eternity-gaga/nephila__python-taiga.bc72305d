@@ -64,7 +64,6 @@ class TaigaAPI:
     ):
         self.host = host
         self.token = token
-        self.token_refresh = None
         self.token_type = token_type
         self.tls_verify = tls_verify
         self.auth_type = auth_type
@@ -73,6 +72,7 @@ class TaigaAPI:
         if token:
             self.raw_request = RequestMaker("/api/v1", self.host, self.token, self.token_type, self.tls_verify)
             self._init_resources()
+        self.token_refresh = None
 
     def _init_resources(self):
         self.projects = Projects(self.raw_request)
