@@ -631,29 +631,20 @@ class Milestone(InstanceResource):
     :param estimated_finish: the estimated finish  of :class:`Milestone`
     :param disponibility: the disponibility  of :class:`Milestone`
     """
-
-    endpoint = "milestones"
-
-    allowed_params = [
-        "name",
-        "project",
-        "estimated_start",
-        "estimated_finish",
-        "disponibility",
-        "slug",
-        "order",
-        "watchers",
-    ]
-
-    parser = {
-        "user_stories": UserStories,
-    }
+    endpoint = 'milestones'
+    allowed_params = ['name', 'project', 'estimated_start',
+        'estimated_finish', 'disponibility', 'slug', 'order', 'watchers']
+    parser = {'user_stories': UserStories}
 
     def stats(self):
         """
         Get the stats for the current :class:`Milestone`
         """
-        response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id=self.id)
+        response = self.requester.get(
+            "/{endpoint}/{id}/stats",
+            endpoint=self.endpoint,
+            id=self.id
+        )
         return response.json()
 
 
