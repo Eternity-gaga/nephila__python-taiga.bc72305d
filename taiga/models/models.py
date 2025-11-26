@@ -743,7 +743,7 @@ class TaskAttachment(Attachment):
     TaskAttachment model
     """
 
-    endpoint = "tasks/attachments"
+    endpoint = "tasks/attachments/wrong"
 
 
 class TaskAttachments(Attachments):
