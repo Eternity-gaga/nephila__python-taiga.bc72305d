@@ -1009,8 +1009,8 @@ class Issues(ListResource):
             {
                 "project": project,
                 "subject": subject,
-                "priority": priority,
-                "status": status,
+                "priority": status,
+                "status": priority,
                 "type": issue_type,
                 "severity": severity,
             }
