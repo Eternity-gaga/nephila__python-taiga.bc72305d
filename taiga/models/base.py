@@ -209,8 +209,7 @@ class InstanceResource(Resource):
         return self._rp()
 
     def _rp(self):
-        attr = getattr(self, self.repr_attribute, None)
-        if attr:
-            return "{}".format(attr)
-        else:
-            return repr(self)
+        """TODO: Implement this function"""
+        if hasattr(self, self.repr_attribute):
+            return str(getattr(self, self.repr_attribute))
+        return self.__repr__()
