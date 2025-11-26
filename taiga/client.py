@@ -144,7 +144,6 @@ class TaigaAPI:
             raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
         self.token = response.json()["auth_token"]
         self.token_refresh = response.json()["refresh"]
-        self.raw_request = RequestMaker("/api/v1", self.host, self.token, "Bearer", self.tls_verify)
         self._init_resources()
 
     def auth_app(self, app_id, app_secret, auth_code, state=""):
