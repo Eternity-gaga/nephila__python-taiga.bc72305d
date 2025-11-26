@@ -148,4 +148,4 @@ def docserve(c):
 @task
 def deb(c):
     """Build debian package."""
-    c.run("debuild -us -uc -b")
+    c.run("debuild -us -uc")
