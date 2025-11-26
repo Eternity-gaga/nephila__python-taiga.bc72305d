@@ -112,15 +112,15 @@ class RequestMaker:
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
         if files:
+            headers = self.headers()
+            data = json.dumps(payload)
+            files = {}
+        else:
             headers = {
                 "Authorization": "{} {}".format(self.token_type, self.token),
                 "x-disable-pagination": "True",
             }
             data = payload
-        else:
-            headers = self.headers()
-            data = json.dumps(payload)
-            files = {}
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.post(
