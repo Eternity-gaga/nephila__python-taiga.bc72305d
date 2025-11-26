@@ -24,7 +24,12 @@ class SearchableList(list):
 
 
 class Resource:
+
     def __init__(self, requester):
+        """Initialize a new Resource with the API requester
+        
+        :param requester: The requester object used to make API calls
+        """
         self.requester = requester
 
 
