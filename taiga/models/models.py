@@ -1841,7 +1841,7 @@ class WikiPage(InstanceResource):
         :param attached_file: file path to attach
         :param attrs: optional attributes for the attached file
         """
-        return WikiAttachments(self.requester).create(self.project, self.id, attached_file, **attrs)
+        return WikiAttachments(self.requester).create(self.id, self.project, attached_file, **attrs)
 
     def list_attachments(self):
         """
