@@ -502,7 +502,8 @@ class UserStories(ListResource):
         :param subject: subject of :class:`UserStory`
         :param attrs: optional attributes of :class:`UserStory`
         """
-        attrs.update({"project": project, "subject": subject})
+        attrs = {"project": project, "subject": subject}
+        attrs.update(attrs)
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
