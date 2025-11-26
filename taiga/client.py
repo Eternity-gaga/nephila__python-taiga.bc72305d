@@ -204,7 +204,6 @@ class TaigaAPI:
         headers = {"Content-type": "application/json"}
         payload = {"refresh": token_refresh}
         try:
-            full_url = utils.urljoin(self.host, "/api/v1/auth/refresh")
             response = requests.post(full_url, data=json.dumps(payload), headers=headers, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "POST")
