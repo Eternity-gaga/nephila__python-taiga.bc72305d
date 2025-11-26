@@ -36,7 +36,7 @@ class ListResource(Resource):
     :param requester: :class:`Requester` instance
     """
 
-    def list(self, pagination=True, page_size=None, page=None, **queryparams):  # noqa: A003
+    def list(self, pagination=True, page_size=None, page=None, **queryparams):
         """
         Retrieves a list of objects.
 
@@ -59,34 +59,41 @@ class ListResource(Resource):
                             remote API
         :return: <SearchableList>
         """
-        if page_size and pagination:
-            try:
-                page_size = int(page_size)
-            except (ValueError, TypeError):
-                page_size = 100
-            queryparams["page_size"] = page_size
-        if page and pagination:
-            queryparams["page"] = page
-        result = self.requester.get(self.instance.endpoint, query=queryparams, paginate=pagination)
-        objects = SearchableList()
-        objects.extend(self.parse_list(result.json()))
-        if result.headers.get("X-Pagination-Next", False) and not page:
-            next_page = 2
+        # Handle page size
+        try:
+            page_size = int(page_size) if page_size is not None else 100
+        except (ValueError, TypeError):
+            page_size = 100
+
+        if not pagination:
+            # Fetch all objects without pagination
+            response = self.requester.get("/{endpoint}", endpoint=self.instance.endpoint, query=queryparams)
+            return self.parse_list(response.json())
         else:
-            next_page = None
-        while next_page:
-            pageparams = queryparams.copy()
-            pageparams["page"] = next_page
-            result = self.requester.get(
-                self.instance.endpoint,
-                query=pageparams,
-            )
-            objects.extend(self.parse_list(result.json()))
-            if result.headers.get("X-Pagination-Next", False):
-                next_page += 1
+            if page is not None:
+                # Fetch specific page
+                queryparams.update({
+                    'page': page,
+                    'page_size': page_size
+                })
+                response = self.requester.get("/{endpoint}", endpoint=self.instance.endpoint, query=queryparams)
+                return self.parse_list(response.json())
             else:
-                next_page = None
-        return objects
+                # Fetch all pages
+                result = SearchableList()
+                current_page = 1
+                while True:
+                    queryparams.update({
+                        'page': current_page,
+                        'page_size': page_size
+                    })
+                    response = self.requester.get("/{endpoint}", endpoint=self.instance.endpoint, query=queryparams)
+                    page_data = response.json()
+                    if not page_data:
+                        break
+                    result.extend(self.parse_list(page_data))
+                    current_page += 1
+                return result
 
     def get(self, resource_id):
         response = self.requester.get("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id)
