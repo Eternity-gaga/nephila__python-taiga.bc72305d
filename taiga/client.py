@@ -98,8 +98,8 @@ class TaigaAPI:
         self.user_story_statuses = UserStoryStatuses(self.raw_request)
         self.wikipages = WikiPages(self.raw_request)
         self.wikilinks = WikiLinks(self.raw_request)
-        self.history = History(self.raw_request)
         self.webhooks = Webhooks(self.raw_request)
+        self.history = History(self.raw_request)
         self.epics = Epics(self.raw_request)
 
     def me(self):
