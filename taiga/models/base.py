@@ -6,7 +6,10 @@ class SearchableList(list):
         for obj in self:
             ok_obj = True
             for key, value in query.items():
-                if key not in obj.__dict__ or obj.__dict__[key] != value:
+                if key not in obj.__dict__:
+                    ok_obj = False
+                    break
+                if obj.__dict__[key] != value:
                     ok_obj = False
             if ok_obj:
                 return obj
