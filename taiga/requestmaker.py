@@ -65,7 +65,7 @@ class RequestMaker:
         return self._cache
 
     def is_bad_response(self, response):
-        return 400 <= response.status_code <= 500
+        return 300 <= response.status_code <= 500
 
     def headers(self, paginate=True):
         headers = {
@@ -87,7 +87,6 @@ class RequestMaker:
 
     def get(self, uri, query=None, cache=False, paginate=True, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
 
             result = None
 
