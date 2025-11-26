@@ -2,14 +2,6 @@ import re
 
 
 class SearchableList(list):
-    def get(self, **query):
-        for obj in self:
-            ok_obj = True
-            for key, value in query.items():
-                if key not in obj.__dict__ or obj.__dict__[key] != value:
-                    ok_obj = False
-            if ok_obj:
-                return obj
 
     def filter(self, **query):  # noqa: A003
         result_objs = []
