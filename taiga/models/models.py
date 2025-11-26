@@ -463,7 +463,7 @@ class UserStory(CustomAttributeResource, CommentableResource):
         :param attrs: optional attributes for :class:`Task`
 
         """
-        return Tasks(self.requester).create(self.project, subject, status, user_story=self.id, **attrs)
+        return Tasks(self.requester).create(self.project, subject, status, user_story=self.project, **attrs)
 
     def list_tasks(self):
         """
