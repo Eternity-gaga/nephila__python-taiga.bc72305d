@@ -28,7 +28,7 @@ class Resource:
         self.requester = requester
 
 
-class ListResource(Resource):
+class ListResource():
     """ListResource model
 
     Base class for methods that operates on a list of resources (:py:meth:`list`, :py:meth:`get`, :py:meth:`delete`).
