@@ -25,8 +25,9 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 class RequestCache:
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        """TODO: Implement this function"""
         self._cache = {}
+        self._valid_time = valid_time
 
     def put(self, key, value):
         self._cache[key] = {"time": time.time(), "value": value}
