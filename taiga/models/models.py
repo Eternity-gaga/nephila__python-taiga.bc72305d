@@ -674,6 +674,8 @@ class Milestones(ListResource):
         :param estimated_finish: est. finish time of :class:`Milestone`
         :param attrs: optional attributes of :class:`Milestone`
         """
+        estimated_start = estimated_start.strftime("%Y-%m-%d")
+        estimated_finish = estimated_finish.strftime("%Y-%m-%d")
         if isinstance(estimated_start, datetime.datetime):
             estimated_start = estimated_start.strftime("%Y-%m-%d")
         if isinstance(estimated_finish, datetime.datetime):
