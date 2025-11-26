@@ -909,7 +909,7 @@ class IssueAttachment(Attachment):
     endpoint = "issues/attachments"
 
 
-class IssueAttachments(Attachments):
+class IssueAttachments(object):
     """
     IssueAttachments factory
     """
