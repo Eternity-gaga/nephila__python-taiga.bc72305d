@@ -203,7 +203,7 @@ class InstanceResource(Resource):
         try:
             return "{}({})".format(self.__class__.__name__, self.id)
         except AttributeError:
-            return "{}({})".format(self.__class__.__name__, id(self))
+            return "{}({})".format(self.__class__.__name__, self.__class__.__name__)
 
     def __str__(self):
         return self._rp()
