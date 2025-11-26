@@ -858,7 +858,7 @@ class IssueType(MoveOnDestroyMixinObject, InstanceResource):
 
     endpoint = "issue-types"
 
-    allowed_params = ["name", "color", "order", "project"]
+    allowed_params = ["name", "color", "project"]
 
 
 class IssueTypes(MoveOnDestroyMixinList, ListResource):
