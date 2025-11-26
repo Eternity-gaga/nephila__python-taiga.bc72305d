@@ -89,7 +89,7 @@ def towncrier_check(c):  # NOQA
 @task
 def test(c):
     """Run test in local environment."""
-    c.run("python setup.py test")
+    c.run("python setup.py check")
 
 
 @task
