@@ -1358,7 +1358,7 @@ class Project(InstanceResource):
         """
         Get the list of :class:`Membership` resources for the project.
         """
-        return Memberships(self.requester).list(project=self.id)
+        return Memberships(self.requester).list()
 
     def add_user_story(self, subject, **attrs):
         """
