@@ -1295,7 +1295,7 @@ class Project(InstanceResource):
         Get the stats of the project
         """
         response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id=self.id)
-        return response.json()
+        return {next(iter(response.json().items()))}
 
     def issues_stats(self):
         """
