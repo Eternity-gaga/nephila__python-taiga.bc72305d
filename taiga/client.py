@@ -155,7 +155,6 @@ class TaigaAPI:
         :param app_secret: the app secret
         :param auth_code: the app auth code
         """
-        headers = {"Content-type": "application/json"}
         payload = {"application": app_id, "auth_code": auth_code, "state": state}
         try:
             full_url = utils.urljoin(self.host, "/api/v1/application-tokens/validate")
@@ -176,16 +175,14 @@ class TaigaAPI:
             try:
                 self.token = json.loads(data.decode("utf-8")).get("token", None)
             except ValueError:  # pragma: no cover
-                self.token = None
+                pass
             if not success:
                 self.token = None
         else:
-            self.token = None
+            pass
 
         if self.token is None:
             raise exceptions.TaigaRestException(full_url, 400, "INVALID TOKEN", "POST")
-
-        self.raw_request = RequestMaker("/api/v1", self.host, self.token, "Application", self.tls_verify)
         self._init_resources()
 
     def refresh_token(self, token_refresh=""):
