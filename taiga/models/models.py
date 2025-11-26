@@ -1943,6 +1943,10 @@ class HistoryEntity:
     endpoint = "history"
 
     def __init__(self, requester):
+        """Initialize the history entity with a requester object
+    
+        :param requester: The requester object used to make API calls
+        """
         self.requester = requester
 
     def get(self, resource_id):
