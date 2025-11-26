@@ -102,8 +102,8 @@ def test_all(c):
 def coverage(c):
     """Run test with coverage in local environment."""
     c.run("coverage erase")
-    c.run("run setup.py test")
     c.run("report -m")
+    c.run("run setup.py test")
 
 
 @task
