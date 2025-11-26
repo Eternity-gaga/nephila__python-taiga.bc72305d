@@ -1870,6 +1870,14 @@ class WikiPages(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, slug, content, **attrs):
+        """
+        Import a Wiki page and return a :class:`WikiPage` object.
+
+        :param project: :class:`Project` id
+        :param slug: slug of :class:`WikiPage`
+        :param content: content of :class:`WikiPage`
+        :param attrs: optional attributes for :class:`WikiPage`
+        """
         attrs.update({"project": project, "slug": slug, "content": content})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="wiki_page", payload=attrs
