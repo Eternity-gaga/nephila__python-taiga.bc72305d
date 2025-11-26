@@ -240,19 +240,31 @@ class Attachments(ListResource):
         :param attached_file: file path that you want to upload
         :param attrs: optional attributes for the :class:`Attachment`
         """
-        attrs.update({"project": project, "object_id": object_id})
-
-        if isinstance(attached_file, IOBase):
-            attachment = attached_file
-        elif isinstance(attached_file, str):
-            try:
-                attachment = open(attached_file, "rb")
-            except OSError:
-                raise exceptions.TaigaException("Attachment must be a IOBase or a path to an existing file")
+        if isinstance(attached_file, str):
+            with open(attached_file, 'rb') as f:
+                files = {'attached_file': f}
+                payload = {'project': project, 'object_id': object_id}
+                payload.update(attrs)
+                response = self.requester.post(
+                    "/{endpoint}",
+                    endpoint=self.instance.endpoint,
+                    payload=payload,
+                    files=files
+                )
+        elif isinstance(attached_file, IOBase):
+            files = {'attached_file': attached_file}
+            payload = {'project': project, 'object_id': object_id}
+            payload.update(attrs)
+            response = self.requester.post(
+                "/{endpoint}",
+                endpoint=self.instance.endpoint,
+                payload=payload,
+                files=files
+            )
         else:
-            raise exceptions.TaigaException("Attachment must be a IOBase or a path to an existing file")
+            raise exceptions.TaigaException("attached_file must be a path or file-like object")
 
-        return self._new_resource(files={"attached_file": attachment}, payload=attrs)
+        return self.instance.parse(self.requester, response.json())
 
 
 class UserStoryAttachment(Attachment):
