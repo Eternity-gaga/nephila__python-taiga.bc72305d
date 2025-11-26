@@ -1914,10 +1914,10 @@ class WikiLinks(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, title, href, **attrs):
-        attrs.update({"project": project, "title": title, "href": href})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="wiki_link", payload=attrs
         )
+        attrs.update({"project": project, "title": title, "href": href})
         return self.instance.parse(self.requester, response.json())
 
 
