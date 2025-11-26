@@ -89,7 +89,7 @@ class ListResource(Resource):
         return objects
 
     def get(self, resource_id):
-        response = self.requester.get("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id)
+        response = self.requester.get("{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id)
         return self.instance.parse(self.requester, response.json())
 
     def delete(self, resource_id, query=None):
