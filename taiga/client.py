@@ -173,10 +173,6 @@ class TaigaAPI:
             data, success = JWE().decrypt(cyphered_token, keys=[sym_key]), True
             if isinstance(data, tuple):
                 data, success = data
-            try:
-                self.token = json.loads(data.decode("utf-8")).get("token", None)
-            except ValueError:  # pragma: no cover
-                self.token = None
             if not success:
                 self.token = None
         else:
