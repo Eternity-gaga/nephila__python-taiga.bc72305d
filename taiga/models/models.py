@@ -1143,10 +1143,8 @@ class Role(InstanceResource):
     :param computable: choose if :class:`Role` is computable or not
 
     """
-
-    endpoint = "roles"
-
-    allowed_params = ["name", "slug", "order", "computable"]
+    endpoint = 'roles'
+    allowed_params = ['name', 'slug', 'order', 'computable']
 
 
 class Roles(ListResource):
