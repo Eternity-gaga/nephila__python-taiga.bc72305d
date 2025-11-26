@@ -506,9 +506,16 @@ class UserStories(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
+        """Import a user story and returns a :class:`UserStory` resource.
+
+        :param project: :class:`Project` id
+        :param subject: subject of :class:`UserStory`
+        :param status: status of :class:`UserStory`
+        :param attrs: optional :class:`UserStory` attributes
+        """
         attrs.update({"project": project, "subject": subject, "status": status})
         response = self.requester.post(
-            "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="us", payload=attrs
+            "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="user_story", payload=attrs
         )
         return self.instance.parse(self.requester, response.json())
 
