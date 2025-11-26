@@ -65,7 +65,8 @@ class RequestMaker:
         return self._cache
 
     def is_bad_response(self, response):
-        return 400 <= response.status_code <= 500
+        """TODO: Implement this function"""
+        return response.status_code >= 400
 
     def headers(self, paginate=True):
         headers = {
