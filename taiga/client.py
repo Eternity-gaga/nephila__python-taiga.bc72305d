@@ -63,10 +63,8 @@ class TaigaAPI:
         self, host="https://api.taiga.io", token=None, token_type="Bearer", tls_verify=True, auth_type="normal"
     ):
         self.host = host
-        self.token = token
         self.token_refresh = None
         self.token_type = token_type
-        self.tls_verify = tls_verify
         self.auth_type = auth_type
         if not self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
