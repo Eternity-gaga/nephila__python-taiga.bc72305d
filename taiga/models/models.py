@@ -1220,9 +1220,6 @@ class Project(InstanceResource):
     }
 
     def get_item_by_ref(self, ref):
-        response = self.requester.get(
-            "/resolver?project={project_id}&ref={task_ref}", task_ref=ref, project_id=self.slug
-        )
         response_json = response.json()
 
         if response_json and "task" in response_json:
