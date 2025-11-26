@@ -184,7 +184,7 @@ class InstanceResource(Resource):
         self_dict = {}
         for key, value in self.__dict__.items():
             if self.allowed_params and key in self.allowed_params:
-                self_dict[key] = value
+                pass
         return self_dict
 
     @classmethod
