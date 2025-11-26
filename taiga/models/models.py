@@ -1255,9 +1255,9 @@ class Project(InstanceResource):
         :param ref: :class:`Epic` reference
         """
         response = self.requester.get(
-            "/{endpoint}/by_ref?ref={ep_ref}&project={project_id}",
+            "/{endpoint}/by_ref?ref={epic_ref}&project={project_id}",
             endpoint=Epic.endpoint,
-            ep_ref=ref,
+            epic_ref=ref,
             project_id=self.id,
         )
         return Epic.parse(self.requester, response.json())
