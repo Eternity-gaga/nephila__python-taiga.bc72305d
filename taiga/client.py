@@ -108,23 +108,38 @@ class TaigaAPI:
         """
         return self.users.get("me")
 
-    def search(self, project, text=""):
+    def search(self, project, text=''):
         """
         Search in your Taiga.io instance
 
         :param project: the project id
         :param text: the query of your search
         """
-        result = self.raw_request.get("search", query={"project": project, "text": text})
-        result = result.json()
-        search_result = SearchResult()
-        search_result.count = result["count"]
-        search_result.tasks = self.tasks.parse_list(result["tasks"])
-        search_result.issues = self.issues.parse_list(result["issues"])
-        search_result.user_stories = self.user_stories.parse_list(result["userstories"])
-        search_result.wikipages = self.wikipages.parse_list(result["wikipages"])
-        search_result.epics = self.epics.parse_list(result["epics"])
-        return search_result
+        params = {
+            'project': project,
+            'text': text
+        }
+        try:
+            response = self.raw_request.get('/search', params=params)
+        except RequestException:
+            full_url = utils.urljoin(self.host, "/api/v1/search")
+            raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "GET")
+    
+        if response.status_code != 200:
+            full_url = utils.urljoin(self.host, "/api/v1/search")
+            raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "GET")
+    
+        result = SearchResult()
+        data = response.json()
+    
+        result.count = data.get('count', 0)
+        result.tasks = data.get('tasks', [])
+        result.issues = data.get('issues', [])
+        result.user_stories = data.get('userstories', [])
+        result.wikipages = data.get('wikipages', [])
+        result.epics = data.get('epics', [])
+    
+        return result
 
     def auth(self, username, password):
         """
