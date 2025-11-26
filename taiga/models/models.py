@@ -1128,6 +1128,8 @@ class Severities(MoveOnDestroyMixinList, ListResource):
         :param name: name of :class:`Severity`
         :param attrs: optional attributes for :class:`Role`
         """
+        if name == "":
+            name = "default"
         attrs.update({"project": project, "name": name})
         return self._new_resource(payload=attrs)
 
