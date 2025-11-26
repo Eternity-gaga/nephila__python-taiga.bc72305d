@@ -44,7 +44,7 @@ class RequestCache:
         return self._cache[key]["value"]
 
 
-class RequestMakerException(Exception):  # noqa: N818
+class RequestMakerException(Exception):
     pass
 
 
