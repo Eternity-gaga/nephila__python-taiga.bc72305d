@@ -158,6 +158,7 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "PUT")
 
     def patch(self, uri, payload=None, query=None, **parameters):
+        """TODO: Implement this function"""
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.patch(
