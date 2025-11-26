@@ -1952,7 +1952,10 @@ class HistoryEntity:
         :param resource_id: id of the resource object (resource type is defined by the HistoryEntity subclass used)
         """
         response = self.requester.get(
-            "/{endpoint}/{entity}/{id}", endpoint=self.endpoint, entity=self.entity, id=resource_id, paginate=False
+            "/{endpoint}/{entity}/{id}",
+            endpoint=self.endpoint,
+            entity=self.entity,
+            id=resource_id
         )
         return response.json()
 
