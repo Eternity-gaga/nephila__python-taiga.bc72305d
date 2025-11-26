@@ -145,13 +145,6 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "DELETE")
 
     def put(self, uri, payload=None, query=None, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.put(
-                full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
-            )
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "PUT")
         if not self.is_bad_response(result):
             return result
         else:
