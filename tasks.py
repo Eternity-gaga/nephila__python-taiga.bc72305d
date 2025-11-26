@@ -119,7 +119,7 @@ def tag_dev(c, level, new_version=""):
     """Tag development version."""
     if new_version:
         new_version = f" --new-version {new_version}"
-    elif level == "release":
+    if level == "release":
         c.run("bump-my-version bump patch --no-commit")
         level = "relver"
     c.run(f"bump-my-version bump {level} --message='Bump develop version [ci skip]' {new_version} --allow-dirty")
