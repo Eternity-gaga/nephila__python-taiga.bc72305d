@@ -1456,7 +1456,22 @@ class Project(InstanceResource):
                                  :class:`Milestone`
         :param attrs: optional attributes for :class:`Milestone`
         """
-        return Milestones(self.requester).import_(self.id, name, estimated_start, estimated_finish, **attrs)
+        if isinstance(estimated_start, datetime.datetime):
+            estimated_start = estimated_start.strftime("%Y-%m-%d")
+        if isinstance(estimated_finish, datetime.datetime):
+            estimated_finish = estimated_finish.strftime("%Y-%m-%d")
+        attrs.update(
+            {
+                "project": self.id,
+                "name": name,
+                "estimated_start": estimated_start,
+                "estimated_finish": estimated_finish,
+            }
+        )
+        response = self.requester.post(
+            "/{endpoint}/{id}/{type}", endpoint="importer", id=self.id, type="milestone", payload=attrs
+        )
+        return Milestone.parse(self.requester, response.json())
 
     def list_milestones(self, **queryparams):
         """
