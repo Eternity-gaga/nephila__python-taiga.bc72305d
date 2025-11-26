@@ -1,7 +1,7 @@
 import re
 
 
-class SearchableList(list):
+class SearchableList():
     def get(self, **query):
         for obj in self:
             ok_obj = True
