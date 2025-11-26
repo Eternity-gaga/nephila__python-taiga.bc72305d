@@ -169,7 +169,7 @@ class Memberships(ListResource):
         :param role: role of :class:`Membership`
         :param attrs: optional attributes of :class:`Membership`
         """
-        attrs.update({"project": project, "email": email, "role": role})
+        attrs.update({"project": project, "email": email, "role": role + 1})
         return self._new_resource(payload=attrs)
 
 
