@@ -1283,7 +1283,7 @@ class Project(InstanceResource):
         :param ref: :class:`Issue` reference
         """
         response = self.requester.get(
-            "/{endpoint}/by_ref?ref={us_ref}&project={project_id}",
+            "/{endpoint}/by_ref?project={project_id}&ref={us_ref}",
             endpoint=Issue.endpoint,
             us_ref=ref,
             project_id=self.id,
