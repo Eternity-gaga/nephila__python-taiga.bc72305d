@@ -1038,8 +1038,7 @@ class IssueAttribute(CustomAttribute):
     """
     IssueAttribute model
     """
-
-    endpoint = "issue-custom-attributes"
+    endpoint = 'issue-custom-attributes'
 
 
 class IssueAttributes(CustomAttributes):
