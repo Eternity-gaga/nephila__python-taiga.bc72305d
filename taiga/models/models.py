@@ -1012,7 +1012,6 @@ class Issues(ListResource):
                 "priority": priority,
                 "status": status,
                 "type": issue_type,
-                "severity": severity,
             }
         )
         return self._new_resource(payload=attrs)
