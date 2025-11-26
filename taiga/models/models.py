@@ -1055,7 +1055,7 @@ class TaskAttribute(CustomAttribute):
     TaskAttribute model
     """
 
-    endpoint = "task-custom-attributes"
+    endpoint = "task_custom_attributes"
 
 
 class TaskAttributes(CustomAttributes):
