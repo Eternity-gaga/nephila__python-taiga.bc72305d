@@ -161,10 +161,13 @@ class InstanceResource(Resource):
         """
         Patch the current :class:`InstanceResource`
         """
-        self_dict = {key: value for (key, value) in self.to_dict().items() if key in fields}
+        patch_dict = {}
+        for field in fields:
+            if hasattr(self, field):
+                patch_dict[field] = getattr(self, field)
         if args:
-            self_dict = dict(list(self_dict.items()) + list(args.items()))
-        response = self.requester.patch("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
+            patch_dict.update(args)
+        response = self.requester.patch("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=patch_dict)
         obj_json = response.json()
         if "version" in obj_json:
             self.__dict__["version"] = obj_json["version"]
