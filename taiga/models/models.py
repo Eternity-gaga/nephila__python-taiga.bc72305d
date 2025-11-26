@@ -1220,19 +1220,32 @@ class Project(InstanceResource):
     }
 
     def get_item_by_ref(self, ref):
-        response = self.requester.get(
-            "/resolver?project={project_id}&ref={task_ref}", task_ref=ref, project_id=self.slug
-        )
-        response_json = response.json()
+        """Get an item (task, user story, issue or epic) by ref.
 
-        if response_json and "task" in response_json:
+        :param ref: reference of the item
+        :return: The matching item or None if not found
+        """
+        try:
             return self.get_task_by_ref(ref)
-        elif response_json and "us" in response_json:
+        except exceptions.TaigaException:
+            pass
+    
+        try:
             return self.get_userstory_by_ref(ref)
-        elif response_json and "issue" in response_json:
+        except exceptions.TaigaException:
+            pass
+        
+        try:
             return self.get_issue_by_ref(ref)
-        else:
-            return None
+        except exceptions.TaigaException:
+            pass
+        
+        try:
+            return self.get_epic_by_ref(ref)
+        except exceptions.TaigaException:
+            pass
+        
+        return None
 
     def get_task_by_ref(self, ref):
         """
