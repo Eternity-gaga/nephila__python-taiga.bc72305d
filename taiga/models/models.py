@@ -423,37 +423,16 @@ class UserStory(CustomAttributeResource, CommentableResource):
     :param generated_from_issue: :class:`UserStory` parent issue
     :param generated_from_task: :class:`UserStory` parent task
     """
-
-    endpoint = "userstories"
-
-    repr_attribute = "subject"
-    element_type = "User Story"
-    element_shortcut = "us"
-
-    allowed_params = [
-        "assigned_to",
-        "assigned_users",
-        "backlog_order",
-        "blocked_note",
-        "version",
-        "client_requirement",
-        "description",
-        "is_blocked",
-        "is_closed",
-        "kanban_order",
-        "milestone",
-        "points",
-        "project",
-        "sprint_order",
-        "status",
-        "subject",
-        "tags",
-        "team_requirement",
-        "watchers",
-        "due_date",
-        "generated_from_issue",
-        "generated_from_task",
-    ]
+    endpoint = 'userstories'
+    repr_attribute = 'subject'
+    element_type = 'User Story'
+    element_shortcut = 'us'
+    allowed_params = ['assigned_to', 'assigned_users', 'backlog_order',
+        'blocked_note', 'version', 'client_requirement', 'description',
+        'is_blocked', 'is_closed', 'kanban_order', 'milestone', 'points',
+        'project', 'sprint_order', 'status', 'subject', 'tags',
+        'team_requirement', 'watchers', 'due_date', 'generated_from_issue',
+        'generated_from_task']
 
     def add_task(self, subject, status, **attrs):
         """
@@ -461,9 +440,14 @@ class UserStory(CustomAttributeResource, CommentableResource):
         :param subject: subject of :class:`Task`
         :param status: status of :class:`Task`
         :param attrs: optional attributes for :class:`Task`
-
         """
-        return Tasks(self.requester).create(self.project, subject, status, user_story=self.id, **attrs)
+        attrs.update({
+            "subject": subject,
+            "status": status,
+            "user_story": self.id,
+            "project": self.project
+        })
+        return Tasks(self.requester).create(self.project, subject, status, **attrs)
 
     def list_tasks(self):
         """
