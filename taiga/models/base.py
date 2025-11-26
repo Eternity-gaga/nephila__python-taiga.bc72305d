@@ -192,12 +192,14 @@ class InstanceResource(Resource):
         """
         Turns a JSON object into a model instance.
         """
-        if not isinstance(entry, dict):
-            return entry
-        for key_to_parse, cls_to_parse in cls.parser.items():
-            if key_to_parse in entry:
-                entry[key_to_parse] = cls_to_parse.parse(requester, entry[key_to_parse])
-        return cls(requester, **entry)
+        params = {}
+        for key, value in entry.items():
+            if key in cls.parser:
+                # Apply parser if defined for this key
+                params[key] = cls.parser[key](value)
+            else:
+                params[key] = value
+        return cls(requester, **params)
 
     def __repr__(self):
         try:
