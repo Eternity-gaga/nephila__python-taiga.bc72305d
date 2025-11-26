@@ -14,13 +14,25 @@ SPECIAL_BRANCHES = ("master", "develop", "release")
 @task
 def clean(c):
     """Remove artifacts and binary files."""
-    c.run("python setup.py clean --all")
-    patterns = ["build", "dist"]
-    patterns.extend(glob("*.egg*"))
-    patterns.append("docs/_build")
-    patterns.append("**/*.pyc")
+    patterns = [
+        "*.pyc",
+        "**/*.pyc",
+        "__pycache__",
+        "**/__pycache__",
+        "build",
+        "dist",
+        "*.egg-info",
+        ".coverage",
+        ".tox",
+        ".pytest_cache"
+    ]
+    
     for pattern in patterns:
-        c.run("rm -rf {}".format(pattern))
+        for path in glob(pattern, recursive=True):
+            if os.path.isdir(path):
+                c.run(f"rm -rf {path}")
+            else:
+                c.run(f"rm -f {path}")
 
 
 @task
