@@ -1939,8 +1939,7 @@ class HistoryEntity:
     """
     HistoryEntity model
     """
-
-    endpoint = "history"
+    endpoint = 'history'
 
     def __init__(self, requester):
         self.requester = requester
@@ -1952,7 +1951,10 @@ class HistoryEntity:
         :param resource_id: id of the resource object (resource type is defined by the HistoryEntity subclass used)
         """
         response = self.requester.get(
-            "/{endpoint}/{entity}/{id}", endpoint=self.endpoint, entity=self.entity, id=resource_id, paginate=False
+            "/{endpoint}/{entity}/{id}",
+            endpoint=self.endpoint,
+            entity=getattr(self, 'entity', ''),
+            id=resource_id
         )
         return response.json()
 
@@ -1963,13 +1965,14 @@ class HistoryEntity:
         :param resource_id: id of the resource object (resource type is defined by the HistoryEntity subclass used)
         :param comment_id: id of the comment to delete
         """
-        self.requester.post(
-            "/{endpoint}/{entity}/{id}/delete_comment?id={comment_id}",
+        response = self.requester.delete(
+            "/{endpoint}/{entity}/{id}/comment/{comment_id}",
             endpoint=self.endpoint,
-            entity=self.entity,
+            entity=getattr(self, 'entity', ''),
             id=resource_id,
-            comment_id=comment_id,
+            comment_id=comment_id
         )
+        return response.json()
 
     def undelete_comment(self, resource_id, comment_id):
         """
@@ -1978,13 +1981,14 @@ class HistoryEntity:
         :param resource_id: id of the resource object (resource type is defined by the HistoryEntity subclass used)
         :param comment_id: id of the comment to undelete
         """
-        self.requester.post(
-            "/{endpoint}/{entity}/{id}/undelete_comment?id={comment_id}",
+        response = self.requester.post(
+            "/{endpoint}/{entity}/{id}/comment/{comment_id}/undelete",
             endpoint=self.endpoint,
-            entity=self.entity,
+            entity=getattr(self, 'entity', ''),
             id=resource_id,
-            comment_id=comment_id,
+            comment_id=comment_id
         )
+        return response.json()
 
 
 class HistoryIssue(HistoryEntity):
