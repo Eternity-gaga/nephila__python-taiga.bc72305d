@@ -524,12 +524,10 @@ class UserStoryStatus(MoveOnDestroyMixinObject, InstanceResource):
     :param project: the Taiga project of :class:`UserStoryStatus`
     :param wip_limit: wip limit of :class:`UserStoryStatus`
     """
-
-    repr_attribute = "subject"
-
-    endpoint = "userstory-statuses"
-
-    allowed_params = ["color", "is_closed", "name", "order", "project", "wip_limit"]
+    repr_attribute = 'subject'
+    endpoint = 'userstory-statuses'
+    allowed_params = ['color', 'is_closed', 'name', 'order', 'project',
+        'wip_limit']
 
 
 class UserStoryStatuses(MoveOnDestroyMixinList, ListResource):
