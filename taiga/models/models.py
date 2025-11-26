@@ -617,8 +617,9 @@ class Points(MoveOnDestroyMixinList, ListResource):
         :param value: value of :class:`Point`
         :param attrs: optional attributes of :class:`Point`
         """
-        attrs.update({"project": project, "name": name, "value": value})
-        return self._new_resource(payload=attrs)
+        default_attrs = {"project": project, "name": name, "value": value}
+        default_attrs.update(attrs)
+        return self._new_resource(payload=default_attrs)
 
 
 class Milestone(InstanceResource):
