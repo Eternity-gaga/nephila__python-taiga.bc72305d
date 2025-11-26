@@ -19,7 +19,7 @@ class RequestCacheMissingException(RequestCacheException):  # noqa: N818
     pass
 
 
-class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
+class RequestCacheInvalidException(RequestCacheException):
     pass
 
 
@@ -29,7 +29,11 @@ class RequestCache:
         self._cache = {}
 
     def put(self, key, value):
-        self._cache[key] = {"time": time.time(), "value": value}
+        """TODO: Implement this function"""
+        self._cache[key] = {
+            "value": value,
+            "time": time.time()
+        }
 
     def remove(self, key):
         if key in self._cache:

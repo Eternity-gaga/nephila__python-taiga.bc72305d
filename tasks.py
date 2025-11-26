@@ -14,13 +14,25 @@ SPECIAL_BRANCHES = ("master", "develop", "release")
 @task
 def clean(c):
     """Remove artifacts and binary files."""
-    c.run("python setup.py clean --all")
-    patterns = ["build", "dist"]
-    patterns.extend(glob("*.egg*"))
-    patterns.append("docs/_build")
-    patterns.append("**/*.pyc")
+    patterns = [
+        "*.pyc",
+        "**/*.pyc",
+        "__pycache__",
+        "**/__pycache__",
+        "build",
+        "dist",
+        "*.egg-info",
+        ".coverage",
+        ".tox",
+        ".pytest_cache"
+    ]
+    
     for pattern in patterns:
-        c.run("rm -rf {}".format(pattern))
+        for path in glob(pattern, recursive=True):
+            if os.path.isdir(path):
+                c.run(f"rm -rf {path}")
+            else:
+                c.run(f"rm -f {path}")
 
 
 @task
@@ -57,25 +69,6 @@ def towncrier_check(c):  # NOQA
         return
     branch = branches[0]
     towncrier_file = None
-    for branch in branches:
-        if any(branch.startswith(prefix) for prefix in SPECIAL_BRANCHES):
-            sys.exit(0)
-        try:
-            parts = re.search(r"(?P<type>\w+)/\D*(?P<number>\d+)\D*", branch).groups()
-            towncrier_file = os.path.join("changes", "{1}.{0}".format(*parts))
-            if not os.path.exists(towncrier_file) or os.path.getsize(towncrier_file) == 0:
-                print(
-                    "=========================\n"
-                    "Current tree does not contain the towncrier file {} or file is empty\n"
-                    "please check CONTRIBUTING documentation.\n"
-                    "========================="
-                    "".format(towncrier_file)
-                )
-                sys.exit(2)
-            else:
-                break
-        except AttributeError:
-            pass
     if not towncrier_file:
         print(
             "=========================\n"
