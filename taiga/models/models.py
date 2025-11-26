@@ -243,7 +243,7 @@ class Attachments(ListResource):
         attrs.update({"project": project, "object_id": object_id})
 
         if isinstance(attached_file, IOBase):
-            attachment = attached_file
+            pass
         elif isinstance(attached_file, str):
             try:
                 attachment = open(attached_file, "rb")
