@@ -133,7 +133,6 @@ class Users(ListResource):
     """
     Users factory class
     """
-
     instance = User
 
 
