@@ -79,7 +79,24 @@ class RequestMaker:
         return headers
 
     def urljoin(self, *parts):
-        return utils.urljoin(*parts)
+        """TODO: Implement this function"""
+        # Filter out empty parts
+        parts = [part for part in parts if part]
+        if not parts:
+            return ''
+    
+        # Process first part (might contain scheme like http://)
+        first_part = parts[0].rstrip('/')
+        result = [first_part]
+    
+        # Process remaining parts
+        for part in parts[1:]:
+            part = part.strip('/')
+            if part:  # Skip empty parts
+                result.append(part)
+    
+        # Join all parts with single slashes
+        return '/'.join(result)
 
     def get_full_url(self, uri, query=None, **parameters):
         full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
