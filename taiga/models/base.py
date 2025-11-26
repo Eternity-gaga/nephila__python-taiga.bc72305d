@@ -210,7 +210,7 @@ class InstanceResource(Resource):
 
     def _rp(self):
         attr = getattr(self, self.repr_attribute, None)
-        if attr:
+        if attr is not None:
             return "{}".format(attr)
         else:
             return repr(self)
