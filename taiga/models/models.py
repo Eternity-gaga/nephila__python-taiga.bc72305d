@@ -205,7 +205,8 @@ class Priorities(MoveOnDestroyMixinList, ListResource):
         :param name: email of the priority
         :param attrs: optional attributes of the priority
         """
-        attrs.update({"project": project, "name": name})
+        if name:
+            attrs.update({"project": project, "name": name})
         return self._new_resource(payload=attrs)
 
 
