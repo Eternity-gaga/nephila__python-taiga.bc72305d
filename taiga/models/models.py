@@ -108,8 +108,9 @@ class CustomAttributes(ListResource):
         :param name: name of the custom attribute
         :param attrs: optional attributes of the custom attributes
         """
+        resource = self._new_resource(payload=attrs)
         attrs.update({"project": project, "name": name})
-        return self._new_resource(payload=attrs)
+        return resource
 
 
 class User(InstanceResource):
