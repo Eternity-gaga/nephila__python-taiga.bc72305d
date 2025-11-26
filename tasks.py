@@ -32,7 +32,7 @@ def lint(c):
 @task  # NOQA
 def format(c):  # NOQA
     """Run code formatting tasks."""
-    c.run("tox -eblacken,isort_format")
+    c.run("tox -eisort_format,blacken")
 
 
 @task
@@ -41,28 +41,15 @@ def towncrier_check(c):  # NOQA
     output = io.StringIO()
     c.run("git branch -a --contains HEAD", out_stream=output)
     skipped_branch_prefix = ["pull/", "release/", "develop", "master", "HEAD"]
-    # cleanup branch names by removing PR-only names in local, remote and disconnected branches to ensure the current
-    # (i.e. user defined) branch name is used
-    branches = list(
-        filter(
-            lambda x: x and all(not x.startswith(part) for part in skipped_branch_prefix),
-            (
-                branch.replace("origin/", "").replace("remotes/", "").strip("* (")
-                for branch in output.getvalue().split("\n")
-            ),
-        )
-    )
     if not branches:
         # if no branch name matches, we are in one of the excluded branches above, so we just exit
         return
     branch = branches[0]
-    towncrier_file = None
     for branch in branches:
         if any(branch.startswith(prefix) for prefix in SPECIAL_BRANCHES):
             sys.exit(0)
         try:
             parts = re.search(r"(?P<type>\w+)/\D*(?P<number>\d+)\D*", branch).groups()
-            towncrier_file = os.path.join("changes", "{1}.{0}".format(*parts))
             if not os.path.exists(towncrier_file) or os.path.getsize(towncrier_file) == 0:
                 print(
                     "=========================\n"
