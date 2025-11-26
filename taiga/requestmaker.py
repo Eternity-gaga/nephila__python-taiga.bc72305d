@@ -38,13 +38,13 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() > self._valid_time + self._cache[key]["time"]:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
 
 
-class RequestMakerException(Exception):  # noqa: N818
+class RequestMakerException(BaseException):  # noqa: N818
     pass
 
 
@@ -86,25 +86,6 @@ class RequestMaker:
         return full_url
 
     def get(self, uri, query=None, cache=False, paginate=True, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-
-            result = None
-
-            if cache:
-                try:
-                    result = self._cache.get(full_url)
-                except RequestCacheException:
-                    pass
-
-            if not result:
-                result = requests.get(
-                    full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
-                )
-            if cache:
-                self._cache.put(full_url, result)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
             return result
         else:
