@@ -116,17 +116,17 @@ class User(InstanceResource):
     """
     User model
     """
-
-    endpoint = "users"
-
-    repr_attribute = "full_name"
+    endpoint = 'users'
+    repr_attribute = 'full_name'
 
     def starred_projects(self):
         """
         Get a list of starred :class:`Project`.
         """
-        response = self.requester.get("/{endpoint}/{id}/starred", endpoint=self.endpoint, id=self.id)
-        return Projects.parse(self.requester, response.json())
+        response = self.requester.get(
+            "/{endpoint}/{id}/starred", endpoint=self.endpoint, id=self.id
+        )
+        return Projects(self.requester).parse_list(response.json())
 
 
 class Users(ListResource):
