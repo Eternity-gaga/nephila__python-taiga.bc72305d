@@ -869,6 +869,13 @@ class IssueTypes(MoveOnDestroyMixinList, ListResource):
     instance = IssueType
 
     def create(self, project, name, **attrs):
+        """
+        Create a new :class:`IssueType`.
+
+        :param project: :class:`Project` id
+        :param name: name of :class:`IssueType`
+        :param attrs: optional attributes of :class:`IssueType`
+        """
         attrs.update({"project": project, "name": name})
         return self._new_resource(payload=attrs)
 
