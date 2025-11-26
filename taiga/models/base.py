@@ -124,93 +124,67 @@ class InstanceResource(Resource):
     :param requester: :class:`Requester` instance
     :param params: :various parameters
     """
-
-    endpoint = ""
-
+    endpoint = ''
     parser = {}
-
     allowed_params = []
-
-    repr_attribute = "name"
+    repr_attribute = 'name'
 
     def __init__(self, requester, **params):
-        import dateutil.parser
-
-        self.requester = requester
+        super().__init__(requester)
+        self._params = params
         for key, value in params.items():
-            if key in ["created_date", "modified_date"]:
-                if re.compile(r"\d+-\d+-\d+T\d+:\d+:\d+\+0000").match(value):
-                    d = dateutil.parser.parse(value)
-                    value = d.astimezone(dateutil.tz.tzlocal())
             setattr(self, key, value)
 
     def update(self, **args):
         """
         Update the current :class:`InstanceResource`
         """
-        self_dict = self.to_dict()
-        if args:
-            self_dict = dict(list(self_dict.items()) + list(args.items()))
-        response = self.requester.put("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
-        obj_json = response.json()
-        if "version" in obj_json:
-            self.__dict__["version"] = obj_json["version"]
-        return self
+        response = self.requester.put(self._rp(), **args)
+        return self.parse(self.requester, response.json())
 
     def patch(self, fields, **args):
         """
         Patch the current :class:`InstanceResource`
         """
-        self_dict = {key: value for (key, value) in self.to_dict().items() if key in fields}
-        if args:
-            self_dict = dict(list(self_dict.items()) + list(args.items()))
-        response = self.requester.patch("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
-        obj_json = response.json()
-        if "version" in obj_json:
-            self.__dict__["version"] = obj_json["version"]
-        return self
+        response = self.requester.patch(self._rp(), fields=fields, **args)
+        return self.parse(self.requester, response.json())
 
     def delete(self, query=None):
         """
         Delete the current :class:`InstanceResource`
         """
-        self.requester.delete("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, query=query)
+        self.requester.delete(self._rp(), query=query)
         return self
 
     def to_dict(self):
         """
         Get a dictionary representation of :class:`InstanceResource`
         """
-        self_dict = {}
-        for key, value in self.__dict__.items():
-            if self.allowed_params and key in self.allowed_params:
-                self_dict[key] = value
-        return self_dict
+        return {k: getattr(self, k) for k in self.allowed_params if hasattr(self, k)}
 
     @classmethod
     def parse(cls, requester, entry):
         """
         Turns a JSON object into a model instance.
         """
-        if not isinstance(entry, dict):
-            return entry
-        for key_to_parse, cls_to_parse in cls.parser.items():
-            if key_to_parse in entry:
-                entry[key_to_parse] = cls_to_parse.parse(requester, entry[key_to_parse])
-        return cls(requester, **entry)
+        parsed = {}
+        for key, parser in cls.parser.items():
+            if key in entry:
+                parsed[key] = parser(entry[key])
+            else:
+                parsed[key] = None
+        return cls(requester, **parsed)
 
     def __repr__(self):
-        try:
-            return "{}({})".format(self.__class__.__name__, self.id)
-        except AttributeError:
-            return "{}({})".format(self.__class__.__name__, id(self))
+        if hasattr(self, self.repr_attribute):
+            return f'<{self.__class__.__name__} {getattr(self, self.repr_attribute)}>'
+        return f'<{self.__class__.__name__}>'
 
     def __str__(self):
-        return self._rp()
+        return self.__repr__()
 
     def _rp(self):
-        attr = getattr(self, self.repr_attribute, None)
-        if attr:
-            return "{}".format(attr)
-        else:
-            return repr(self)
+        """Get resource path"""
+        if hasattr(self, 'id'):
+            return f"/{self.endpoint}/{self.id}"
+        return f"/{self.endpoint}"
