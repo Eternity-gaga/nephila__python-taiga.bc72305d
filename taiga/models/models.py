@@ -43,7 +43,7 @@ class CustomAttributeResource(InstanceResource):
     CustomAttributeResource base class
     """
 
-    def set_attribute(self, id, value, version=1):  # noqa: A002
+    def set_attribute(self, id, value, version=1):
         """
         Set attribute to a specific value
 
@@ -51,26 +51,23 @@ class CustomAttributeResource(InstanceResource):
         :param value: value of the attribute
         :param version: version of the attribute (default = 1)
         """
-        attributes = self._get_attributes(cache=True)
-        formatted_id = "{}".format(id)
-        attributes["attributes_values"][formatted_id] = value
-        response = self.requester.patch(
-            "/{endpoint}/custom-attributes-values/{id}",
-            endpoint=self.endpoint,
-            id=self.id,
-            payload={"attributes_values": attributes["attributes_values"], "version": version},
-        )
-        cache_key = self.requester.get_full_url(
-            "/{endpoint}/custom-attributes-values/{id}", endpoint=self.endpoint, id=self.id
-        )
-        self.requester.cache.put(cache_key, response)
-        return response.json()
+        payload = {
+            "attributes_values": {
+                str(id): value
+            },
+            "version": version
+        }
+        return self.update(**payload)
 
     def _get_attributes(self, cache=False):
-        response = self.requester.get(
-            "/{endpoint}/custom-attributes-values/{id}", endpoint=self.endpoint, id=self.id, cache=cache
-        )
-        return response.json()
+        if not hasattr(self, '_attributes') or not cache:
+            response = self.requester.get(
+                "/{endpoint}/custom-attributes/{id}",
+                endpoint=self.endpoint,
+                id=self.id
+            )
+            self._attributes = response.json()
+        return self._attributes
 
     def get_attributes(self):
         """
