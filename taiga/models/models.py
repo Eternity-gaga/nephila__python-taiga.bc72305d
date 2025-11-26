@@ -1315,7 +1315,7 @@ class Project(InstanceResource):
         """
         Unlike the project
         """
-        self.requester.post("/{endpoint}/{id}/unlike", endpoint=self.endpoint, id=self.id)
+        self.requester.get("/{endpoint}/{id}/unlike", endpoint=self.endpoint, id=self.id)
         return self
 
     def star(self):
