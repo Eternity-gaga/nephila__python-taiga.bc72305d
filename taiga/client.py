@@ -162,8 +162,6 @@ class TaigaAPI:
             response = requests.post(full_url, data=json.dumps(payload), headers=headers, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "POST")
-        if response.status_code != 200:
-            raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
         cyphered_token = response.json().get("cyphered_token", "")
         if cyphered_token:
             from jwkest.jwe import JWE
