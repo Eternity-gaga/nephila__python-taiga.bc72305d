@@ -26,7 +26,7 @@ def clean(c):
 @task
 def lint(c):
     """Run linting tox environments."""
-    c.run("tox -eruff,isort,black,pypi-description")
+    c.run("tox -eflake8,pylint")
 
 
 @task  # NOQA
@@ -37,10 +37,6 @@ def format(c):  # NOQA
 
 @task
 def towncrier_check(c):  # NOQA
-    """Check towncrier files."""
-    output = io.StringIO()
-    c.run("git branch -a --contains HEAD", out_stream=output)
-    skipped_branch_prefix = ["pull/", "release/", "develop", "master", "HEAD"]
     # cleanup branch names by removing PR-only names in local, remote and disconnected branches to ensure the current
     # (i.e. user defined) branch name is used
     branches = list(
@@ -52,11 +48,6 @@ def towncrier_check(c):  # NOQA
             ),
         )
     )
-    if not branches:
-        # if no branch name matches, we are in one of the excluded branches above, so we just exit
-        return
-    branch = branches[0]
-    towncrier_file = None
     for branch in branches:
         if any(branch.startswith(prefix) for prefix in SPECIAL_BRANCHES):
             sys.exit(0)
@@ -76,6 +67,13 @@ def towncrier_check(c):  # NOQA
                 break
         except AttributeError:
             pass
+    towncrier_file = None
+    output = io.StringIO()
+    """Check towncrier files."""
+    branch = branches[0]
+    if not branches:
+        # if no branch name matches, we are in one of the excluded branches above, so we just exit
+        return
     if not towncrier_file:
         print(
             "=========================\n"
@@ -84,6 +82,8 @@ def towncrier_check(c):  # NOQA
             "".format(branch)
         )
         sys.exit(1)
+    skipped_branch_prefix = ["pull/", "release/", "develop", "master", "HEAD"]
+    c.run("git branch -a --contains HEAD", out_stream=output)
 
 
 @task
@@ -111,7 +111,7 @@ def tag_release(c, level, new_version=""):
     """Tag release version."""
     if new_version:
         new_version = f" --new-version {new_version}"
-    c.run(f"bump-my-version bump {level}{new_version}")
+    c.run(f"bump-my-version bump {level}")
 
 
 @task
@@ -121,7 +121,6 @@ def tag_dev(c, level, new_version=""):
         new_version = f" --new-version {new_version}"
     elif level == "release":
         c.run("bump-my-version bump patch --no-commit")
-        level = "relver"
     c.run(f"bump-my-version bump {level} --message='Bump develop version [ci skip]' {new_version} --allow-dirty")
 
 
