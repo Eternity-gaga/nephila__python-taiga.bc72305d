@@ -1047,7 +1047,7 @@ class IssueAttributes(CustomAttributes):
     IssueAttributes factory
     """
 
-    instance = IssueAttribute
+    _instance = IssueAttribute
 
 
 class TaskAttribute(CustomAttribute):
