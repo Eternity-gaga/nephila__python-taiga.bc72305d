@@ -717,10 +717,8 @@ class TaskStatus(MoveOnDestroyMixinObject, InstanceResource):
     :param project: the project  of :class:`TaskStatus`
     :param is_closed: the is closed property of :class:`TaskStatus`
     """
-
-    endpoint = "task-statuses"
-
-    allowed_params = ["name", "color", "order", "project", "is_closed"]
+    endpoint = 'task-statuses'
+    allowed_params = ['name', 'color', 'order', 'project', 'is_closed']
 
 
 class TaskStatuses(MoveOnDestroyMixinList, ListResource):
