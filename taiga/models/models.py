@@ -1094,7 +1094,6 @@ class EpicAttributes(CustomAttributes):
     """
     EpicAttributes factory
     """
-
     instance = EpicAttribute
 
 
