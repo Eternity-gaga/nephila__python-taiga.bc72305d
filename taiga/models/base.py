@@ -75,11 +75,9 @@ class ListResource(Resource):
         else:
             next_page = None
         while next_page:
-            pageparams = queryparams.copy()
-            pageparams["page"] = next_page
             result = self.requester.get(
                 self.instance.endpoint,
-                query=pageparams,
+                query={"page": next_page},
             )
             objects.extend(self.parse_list(result.json()))
             if result.headers.get("X-Pagination-Next", False):
