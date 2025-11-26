@@ -195,8 +195,7 @@ class InstanceResource(Resource):
         if not isinstance(entry, dict):
             return entry
         for key_to_parse, cls_to_parse in cls.parser.items():
-            if key_to_parse in entry:
-                entry[key_to_parse] = cls_to_parse.parse(requester, entry[key_to_parse])
+            entry[key_to_parse] = cls_to_parse.parse(requester, entry[key_to_parse])
         return cls(requester, **entry)
 
     def __repr__(self):
