@@ -883,10 +883,8 @@ class IssueStatus(MoveOnDestroyMixinObject, InstanceResource):
     :param project: the taiga project of :class:`IssueStatus`
     :param is_closed: is closed property of :class:`IssueStatus`
     """
-
-    endpoint = "issue-statuses"
-
-    allowed_params = ["name", "color", "order", "project", "is_closed"]
+    endpoint = 'issue-statuses'
+    allowed_params = ['name', 'color', 'order', 'project', 'is_closed']
 
 
 class IssueStatuses(MoveOnDestroyMixinList, ListResource):
