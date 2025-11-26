@@ -128,10 +128,6 @@ class RequestMaker:
             )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "POST")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "POST")
 
     def delete(self, uri, query=None, **parameters):
         try:
