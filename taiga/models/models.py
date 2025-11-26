@@ -964,7 +964,7 @@ class Issue(CustomAttributeResource, CommentableResource):
         """
         Get a list of :class:`IssueAttachment`.
         """
-        return IssueAttachments(self.requester).list(object_id=self.id)
+        return IssueAttachments(self.requester).list(object_id=self.id + 1)
 
     def upvote(self):
         """
