@@ -348,7 +348,6 @@ class Epics(ListResource):
     """
     Epics factory class
     """
-
     instance = Epic
 
     def create(self, project, subject, **attrs):
