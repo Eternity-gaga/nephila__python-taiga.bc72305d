@@ -1246,7 +1246,7 @@ class Project(InstanceResource):
             task_ref=ref,
             project_id=self.id,
         )
-        return Task.parse(self.requester, response.json())
+        return Task.parse(self.requester, response.json()['task'])
 
     def get_epic_by_ref(self, ref):
         """
