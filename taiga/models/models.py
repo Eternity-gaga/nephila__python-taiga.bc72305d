@@ -1219,20 +1219,21 @@ class Project(InstanceResource):
         "swimlanes": SwimLanes,
     }
 
-    def get_item_by_ref(self, ref):
-        response = self.requester.get(
-            "/resolver?project={project_id}&ref={task_ref}", task_ref=ref, project_id=self.slug
-        )
-        response_json = response.json()
+    def list_severities(self):
+        """
+        Get the list of :class:`Severity` resources for the project.
+        """
+        return Severities(self.requester).list(project=self.id)
 
-        if response_json and "task" in response_json:
-            return self.get_task_by_ref(ref)
-        elif response_json and "us" in response_json:
-            return self.get_userstory_by_ref(ref)
-        elif response_json and "issue" in response_json:
-            return self.get_issue_by_ref(ref)
-        else:
-            return None
+    def add_task_status(self, name, **attrs):
+        """
+        Add a Task status to the project and returns a
+        :class:`TaskStatus` object.
+
+        :param name: name of :class:`TaskStatus`
+        :param attrs: optional attributes for :class:`TaskStatus`
+        """
+        return TaskStatuses(self.requester).create(self.id, name, **attrs)
 
     def get_task_by_ref(self, ref):
         """
@@ -1248,19 +1249,82 @@ class Project(InstanceResource):
         )
         return Task.parse(self.requester, response.json())
 
-    def get_epic_by_ref(self, ref):
+    def add_user_story_attribute(self, name, **attrs):
         """
-        Get a :class:`Epic` by ref.
+        Add a new User Story attribute and return a
+        :class:`UserStoryAttribute` object.
 
-        :param ref: :class:`Epic` reference
+        :param name: name of :class:`UserStoryAttribute`
+        :param attrs: optional attributes for :class:`UserStoryAttribute`
         """
+        return UserStoryAttributes(self.requester).create(self.id, name, **attrs)
+
+    def list_webhooks(self):
+        """
+        Get the list of :class:`Webhook` resources for the project.
+        """
+        return Webhooks(self.requester).list(project=self.id)
+
+    def add_issue_type(self, name, **attrs):
+        """
+        Add a Issue type to the project and returns a
+        :class:`IssueType` object.
+
+        :param name: name of :class:`IssueType`
+        :param attrs: optional attributes for :class:`IssueType`
+        """
+        return IssueTypes(self.requester).create(self.id, name, **attrs)
+
+    def get_item_by_ref(self, ref):
         response = self.requester.get(
-            "/{endpoint}/by_ref?ref={ep_ref}&project={project_id}",
-            endpoint=Epic.endpoint,
-            ep_ref=ref,
-            project_id=self.id,
+            "/resolver?project={project_id}&ref={task_ref}", task_ref=ref, project_id=self.slug
         )
-        return Epic.parse(self.requester, response.json())
+        response_json = response.json()
+
+        if response_json and "task" in response_json:
+            return self.get_task_by_ref(ref)
+        elif response_json and "us" in response_json:
+            return self.get_userstory_by_ref(ref)
+        elif response_json and "issue" in response_json:
+            return self.get_issue_by_ref(ref)
+        else:
+            return None
+
+    def add_role(self, name, **attrs):
+        """
+        Add a Role to the project and returns a :class:`Role` object.
+
+        :param name: name of :class:`Role`
+        :param attrs: optional attributes for :class:`Role`
+        """
+        return Roles(self.requester).create(self.id, name, **attrs)
+
+    def list_user_story_statuses(self):
+        """
+        Get the list of :class:`UserStoryStatus` resources for the project.
+        """
+        return UserStoryStatuses(self.requester).list(project=self.id)
+
+    def add_membership(self, email, role, **attrs):
+        """
+        Add a Membership to the project and returns a
+        :class:`Membership` resource.
+
+        :param email: email for :class:`Membership`
+        :param role: role for :class:`Membership`
+        :param attrs: role for :class:`Membership`
+        :param attrs: optional :class:`Membership` attributes
+        """
+        return Memberships(self.requester).create(self.id, email, role, **attrs)
+
+    def add_priority(self, name, **attrs):
+        """
+        Add a Priority to the project and returns a :class:`Priority` object.
+
+        :param name: name of :class:`Priority`
+        :param attrs: optional attributes for :class:`Priority`
+        """
+        return Priorities(self.requester).create(self.id, name, **attrs)
 
     def get_userstory_by_ref(self, ref):
         """
@@ -1276,59 +1340,34 @@ class Project(InstanceResource):
         )
         return UserStory.parse(self.requester, response.json())
 
-    def get_issue_by_ref(self, ref):
+    def import_user_story(self, subject, status, **attrs):
         """
-        Get a :class:`Issue` by ref.
+        Import an user story and returns a :class:`UserStory` resource.
 
-        :param ref: :class:`Issue` reference
+        :param subject: subject of :class:`UserStory`
+        :param status: status of :class:`UserStory`
+        :param attrs: optional :class:`UserStory` attributes
         """
-        response = self.requester.get(
-            "/{endpoint}/by_ref?ref={us_ref}&project={project_id}",
-            endpoint=Issue.endpoint,
-            us_ref=ref,
-            project_id=self.id,
-        )
-        return Issue.parse(self.requester, response.json())
+        return UserStories(self.requester).import_(self.id, subject, status, **attrs)
 
-    def stats(self):
+    def import_milestone(self, name, estimated_start, estimated_finish, **attrs):
         """
-        Get the stats of the project
-        """
-        response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id=self.id)
-        return response.json()
+        Import a Milestone and returns a :class:`Milestone` object.
 
-    def issues_stats(self):
+        :param name: name of :class:`Milestone`
+        :param estimated_start: estimated start time of the
+                                :class:`Milestone`
+        :param estimated_finish: estimated finish time of the
+                                 :class:`Milestone`
+        :param attrs: optional attributes for :class:`Milestone`
         """
-        Get stats for issues of the project
-        """
-        response = self.requester.get("/{endpoint}/{id}/issues_stats", endpoint=self.endpoint, id=self.id)
-        return response.json()
+        return Milestones(self.requester).import_(self.id, name, estimated_start, estimated_finish, **attrs)
 
-    def like(self):
+    def list_epics(self):
         """
-        Like the project
+        Get the list of :class:`Epic` resources for the project.
         """
-        self.requester.post("/{endpoint}/{id}/like", endpoint=self.endpoint, id=self.id)
-        return self
-
-    def unlike(self):
-        """
-        Unlike the project
-        """
-        self.requester.post("/{endpoint}/{id}/unlike", endpoint=self.endpoint, id=self.id)
-        return self
-
-    def star(self):
-        """
-        Stars the project
-
-        .. deprecated:: 0.8.5
-
-            Update Taiga and use like instead
-        """
-        warnings.warn("Deprecated! Update Taiga and use .like() instead", DeprecationWarning)
-        self.requester.post("/{endpoint}/{id}/star", endpoint=self.endpoint, id=self.id)
-        return self
+        return Epics(self.requester).list(project=self.id)
 
     def unstar(self):
         """
@@ -1342,48 +1381,71 @@ class Project(InstanceResource):
         self.requester.post("/{endpoint}/{id}/unstar", endpoint=self.endpoint, id=self.id)
         return self
 
-    def add_membership(self, email, role, **attrs):
+    def add_webhook(self, name, url, key, **attrs):
         """
-        Add a Membership to the project and returns a
-        :class:`Membership` resource.
+        Add a new Webhook and return a :class:`Webhook` object.
 
-        :param email: email for :class:`Membership`
-        :param role: role for :class:`Membership`
-        :param attrs: role for :class:`Membership`
-        :param attrs: optional :class:`Membership` attributes
+        :param name: name of :class:`Webhook`
+        :param url: payload url of :class:`Webhook`
+        :param key: secret key of :class:`Webhook`
+        :param attrs: optional attributes for :class:`Webhook`
         """
-        return Memberships(self.requester).create(self.id, email, role, **attrs)
+        return Webhooks(self.requester).create(self.id, name, url, key, **attrs)
 
-    def list_memberships(self):
-        """
-        Get the list of :class:`Membership` resources for the project.
-        """
-        return Memberships(self.requester).list(project=self.id)
-
-    def add_user_story(self, subject, **attrs):
+    def add_epic(self, subject, **attrs):
         """
         Adds a :class:`UserStory` and returns a :class:`UserStory` resource.
 
         :param subject: subject of :class:`UserStory`
         :param attrs: other :class:`UserStory` attributes
         """
-        return UserStories(self.requester).create(self.id, subject, **attrs)
+        return Epics(self.requester).create(self.id, subject, **attrs)
 
-    def import_user_story(self, subject, status, **attrs):
+    def list_user_story_attributes(self):
         """
-        Import an user story and returns a :class:`UserStory` resource.
+        Get the list of :class:`UserStoryAttribute` resources for the project.
+        """
+        return UserStoryAttributes(self.requester).list(project=self.id)
 
-        :param subject: subject of :class:`UserStory`
-        :param status: status of :class:`UserStory`
-        :param attrs: optional :class:`UserStory` attributes
+    def list_task_statuses(self):
         """
-        return UserStories(self.requester).import_(self.id, subject, status, **attrs)
+        Get the list of :class:`Task` resources for the project.
+        """
+        return TaskStatuses(self.requester).list(project=self.id)
 
-    def list_user_stories(self, **queryparams):
+    def import_wikipage(self, slug, content, **attrs):
         """
-        Returns the :class:`UserStory` list of the project.
+        Import a Wiki page and return a :class:`WikiPage` object.
+
+        :param slug: slug of :class:`WikiPage`
+        :param content: content of :class:`WikiPage`
+        :param attrs: optional attributes for :class:`Task`
         """
-        return UserStories(self.requester).list(project=self.id, **queryparams)
+        return WikiPages(self.requester).import_(self.id, slug, content, **attrs)
+
+    def like(self):
+        """
+        Like the project
+        """
+        self.requester.post("/{endpoint}/{id}/like", endpoint=self.endpoint, id=self.id)
+        return self
+
+    def add_point(self, name, value, **attrs):
+        """
+        Add a Point to the project and returns a :class:`Point` object.
+
+        :param name: name of :class:`Point`
+        :param value: value of :class:`Point`
+        :param attrs: optional attributes for :class:`Point`
+        """
+        return Points(self.requester).create(self.id, name, value, **attrs)
+
+    def unlike(self):
+        """
+        Unlike the project
+        """
+        self.requester.post("/{endpoint}/{id}/unlike", endpoint=self.endpoint, id=self.id)
+        return self
 
     def add_swimlane(self, name, **attrs):
         """
@@ -1393,6 +1455,124 @@ class Project(InstanceResource):
         :param attrs: other :class:`SwimLane` attributes
         """
         return SwimLanes(self.requester).create(self.id, name, **attrs)
+
+    def add_wikilink(self, title, href, **attrs):
+        """
+        Add a Wiki link to the project and returns a :class:`WikiLink` object.
+
+        :param title: title of :class:`WikiLink`
+        :param href: href of :class:`WikiLink`
+        :param attrs: optional attributes for :class:`WikiLink`
+        """
+        return WikiLinks(self.requester).create(self.id, title, href, **attrs)
+
+    def add_issue_attribute(self, name, **attrs):
+        """
+        Add a new Issue attribute and return a :class:`IssueAttribute` object.
+
+        :param name: name of :class:`IssueAttribute`
+        :param attrs: optional attributes for :class:`IssueAttribute`
+        """
+        return IssueAttributes(self.requester).create(self.id, name, **attrs)
+
+    def list_points(self):
+        """
+        Get the list of :class:`Point` resources for the project.
+        """
+        return Points(self.requester).list(project=self.id)
+
+    def list_wikilinks(self):
+        """
+        Get the list of :class:`WikiLink` resources for the project.
+        """
+        return WikiLinks(self.requester).list(project=self.id)
+
+    def add_task_attribute(self, name, **attrs):
+        """
+        Add a new Task attribute and return a :class:`TaskAttribute` object.
+
+        :param name: name of :class:`TaskAttribute`
+        :param attrs: optional attributes for :class:`TaskAttribute`
+        """
+        return TaskAttributes(self.requester).create(self.id, name, **attrs)
+
+    def list_issue_attributes(self):
+        """
+        Get the list of :class:`IssueAttribute` resources for the project.
+        """
+        return IssueAttributes(self.requester).list(project=self.id)
+
+    def import_task(self, subject, status, **attrs):
+        """
+        Import a Task and return a :class:`Task` object.
+
+        :param subject: subject of :class:`Task`
+        :param status: status of :class:`Task`
+        :param attrs: optional attributes for :class:`Task`
+        """
+        return Tasks(self.requester).import_(self.id, subject, status, **attrs)
+
+    def list_task_attributes(self):
+        """
+        Get the list of :class:`TaskAttribute` resources for the project.
+        """
+        return TaskAttributes(self.requester).list(project=self.id)
+
+    def add_tag(self, tag, color=None):
+        """
+        Add a new tag and return a response object.
+
+        :param tag: name of the tag
+        :param color: optional color of the tag
+        """
+        attrs = {"tag": tag}
+        if color:
+            attrs["color"] = color
+        response = self.requester.post("/{}/{}/create_tag".format(self.endpoint, self.id), payload=attrs)
+        return response
+
+    def add_wikipage(self, slug, content, **attrs):
+        """
+        Add a Wiki page to the project and returns a :class:`WikiPage` object.
+
+        :param name: name of :class:`WikiPage`
+        :param attrs: optional attributes for :class:`WikiPage`
+        """
+        return WikiPages(self.requester).create(self.id, slug, content, **attrs)
+
+    def list_wikipages(self):
+        """
+        Get the list of :class:`WikiPage` resources for the project.
+        """
+        return WikiPages(self.requester).list(project=self.id)
+
+    def stats(self):
+        """
+        Get the stats of the project
+        """
+        response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id=self.id)
+        return response.json()
+
+    def list_memberships(self):
+        """
+        Get the list of :class:`Membership` resources for the project.
+        """
+        return Memberships(self.requester).list(project=self.id)
+
+    def list_priorities(self):
+        """
+        Get the list of :class:`Priority` resources for the project.
+        """
+        return Priorities(self.requester).list(project=self.id)
+
+    def add_severity(self, name, **attrs):
+        """
+        Add a Severity to the project and returns a :class:`Severity` object.
+
+        :param name: name of :class:`Severity`
+        :param attrs: optional attributes for :class:`Severity`
+        """
+        return Severities(self.requester).create(self.id, name, **attrs)
 
     def list_swimlanes(self, **queryparams):
         """
@@ -1413,114 +1593,6 @@ class Project(InstanceResource):
         """
         return Issues(self.requester).create(self.id, subject, priority, status, issue_type, severity, **attrs)
 
-    def import_issue(self, subject, priority, status, issue_type, severity, **attrs):
-        """
-        Import and issue and returns a :class:`Issue` resource.
-
-        :param subject: subject of :class:`Issue`
-        :param priority: priority of :class:`Issue`
-        :param status: status of :class:`Issue`
-        :param issue_type: issue type of :class:`Issue`
-        :param severity: severity of :class:`Issue`
-        :param attrs: optional :class:`Issue` attributes
-        """
-        return Issues(self.requester).import_(self.id, subject, priority, status, issue_type, severity, **attrs)
-
-    def list_issues(self):
-        """
-        Returns the :class:`Issue` list of the project.
-        """
-        return Issues(self.requester).list(project=self.id)
-
-    def add_milestone(self, name, estimated_start, estimated_finish, **attrs):
-        """
-        Add a Milestone to the project and returns a :class:`Milestone` object.
-
-        :param name: name of :class:`Milestone`
-        :param estimated_start: estimated start time of the
-                                :class:`Milestone`
-        :param estimated_finish: estimated finish time of the
-                                 :class:`Milestone`
-        :param attrs: optional attributes for :class:`Milestone`
-        """
-        return Milestones(self.requester).create(self.id, name, estimated_start, estimated_finish, **attrs)
-
-    def import_milestone(self, name, estimated_start, estimated_finish, **attrs):
-        """
-        Import a Milestone and returns a :class:`Milestone` object.
-
-        :param name: name of :class:`Milestone`
-        :param estimated_start: estimated start time of the
-                                :class:`Milestone`
-        :param estimated_finish: estimated finish time of the
-                                 :class:`Milestone`
-        :param attrs: optional attributes for :class:`Milestone`
-        """
-        return Milestones(self.requester).import_(self.id, name, estimated_start, estimated_finish, **attrs)
-
-    def list_milestones(self, **queryparams):
-        """
-        Get the list of :class:`Milestone` resources for the project.
-        """
-        return Milestones(self.requester).list(project=self.id, **queryparams)
-
-    def add_point(self, name, value, **attrs):
-        """
-        Add a Point to the project and returns a :class:`Point` object.
-
-        :param name: name of :class:`Point`
-        :param value: value of :class:`Point`
-        :param attrs: optional attributes for :class:`Point`
-        """
-        return Points(self.requester).create(self.id, name, value, **attrs)
-
-    def list_points(self):
-        """
-        Get the list of :class:`Point` resources for the project.
-        """
-        return Points(self.requester).list(project=self.id)
-
-    def add_epic(self, subject, **attrs):
-        """
-        Adds a :class:`UserStory` and returns a :class:`UserStory` resource.
-
-        :param subject: subject of :class:`UserStory`
-        :param attrs: other :class:`UserStory` attributes
-        """
-        return Epics(self.requester).create(self.id, subject, **attrs)
-
-    def list_epics(self):
-        """
-        Get the list of :class:`Epic` resources for the project.
-        """
-        return Epics(self.requester).list(project=self.id)
-
-    def add_task_status(self, name, **attrs):
-        """
-        Add a Task status to the project and returns a
-        :class:`TaskStatus` object.
-
-        :param name: name of :class:`TaskStatus`
-        :param attrs: optional attributes for :class:`TaskStatus`
-        """
-        return TaskStatuses(self.requester).create(self.id, name, **attrs)
-
-    def list_task_statuses(self):
-        """
-        Get the list of :class:`Task` resources for the project.
-        """
-        return TaskStatuses(self.requester).list(project=self.id)
-
-    def import_task(self, subject, status, **attrs):
-        """
-        Import a Task and return a :class:`Task` object.
-
-        :param subject: subject of :class:`Task`
-        :param status: status of :class:`Task`
-        :param attrs: optional attributes for :class:`Task`
-        """
-        return Tasks(self.requester).import_(self.id, subject, status, **attrs)
-
     def add_user_story_status(self, name, **attrs):
         """
         Add a UserStory status to the project and returns a
@@ -1531,51 +1603,17 @@ class Project(InstanceResource):
         """
         return UserStoryStatuses(self.requester).create(self.id, name, **attrs)
 
-    def list_user_story_statuses(self):
+    def star(self):
         """
-        Get the list of :class:`UserStoryStatus` resources for the project.
-        """
-        return UserStoryStatuses(self.requester).list(project=self.id)
+        Stars the project
 
-    def add_issue_type(self, name, **attrs):
-        """
-        Add a Issue type to the project and returns a
-        :class:`IssueType` object.
+        .. deprecated:: 0.8.5
 
-        :param name: name of :class:`IssueType`
-        :param attrs: optional attributes for :class:`IssueType`
+            Update Taiga and use like instead
         """
-        return IssueTypes(self.requester).create(self.id, name, **attrs)
-
-    def list_issue_types(self):
-        """
-        Get the list of :class:`IssueType` resources for the project.
-        """
-        return IssueTypes(self.requester).list(project=self.id)
-
-    def add_severity(self, name, **attrs):
-        """
-        Add a Severity to the project and returns a :class:`Severity` object.
-
-        :param name: name of :class:`Severity`
-        :param attrs: optional attributes for :class:`Severity`
-        """
-        return Severities(self.requester).create(self.id, name, **attrs)
-
-    def list_severities(self):
-        """
-        Get the list of :class:`Severity` resources for the project.
-        """
-        return Severities(self.requester).list(project=self.id)
-
-    def add_role(self, name, **attrs):
-        """
-        Add a Role to the project and returns a :class:`Role` object.
-
-        :param name: name of :class:`Role`
-        :param attrs: optional attributes for :class:`Role`
-        """
-        return Roles(self.requester).create(self.id, name, **attrs)
+        warnings.warn("Deprecated! Update Taiga and use .like() instead", DeprecationWarning)
+        self.requester.post("/{endpoint}/{id}/star", endpoint=self.endpoint, id=self.id)
+        return self
 
     def list_roles(self):
         """
@@ -1583,175 +1621,23 @@ class Project(InstanceResource):
         """
         return Roles(self.requester).list(project=self.id)
 
-    def add_priority(self, name, **attrs):
-        """
-        Add a Priority to the project and returns a :class:`Priority` object.
-
-        :param name: name of :class:`Priority`
-        :param attrs: optional attributes for :class:`Priority`
-        """
-        return Priorities(self.requester).create(self.id, name, **attrs)
-
-    def list_priorities(self):
-        """
-        Get the list of :class:`Priority` resources for the project.
-        """
-        return Priorities(self.requester).list(project=self.id)
-
-    def add_issue_status(self, name, **attrs):
-        """
-        Add a Issue status to the project and returns a
-        :class:`IssueStatus` object.
-
-        :param name: name of :class:`IssueStatus`
-        :param attrs: optional attributes for :class:`IssueStatus`
-        """
-        return IssueStatuses(self.requester).create(self.id, name, **attrs)
-
-    def list_issue_statuses(self):
-        """
-        Get the list of :class:`IssueStatus` resources for the project.
-        """
-        return IssueStatuses(self.requester).list(project=self.id)
-
-    def add_wikipage(self, slug, content, **attrs):
-        """
-        Add a Wiki page to the project and returns a :class:`WikiPage` object.
-
-        :param name: name of :class:`WikiPage`
-        :param attrs: optional attributes for :class:`WikiPage`
-        """
-        return WikiPages(self.requester).create(self.id, slug, content, **attrs)
-
-    def import_wikipage(self, slug, content, **attrs):
-        """
-        Import a Wiki page and return a :class:`WikiPage` object.
-
-        :param slug: slug of :class:`WikiPage`
-        :param content: content of :class:`WikiPage`
-        :param attrs: optional attributes for :class:`Task`
-        """
-        return WikiPages(self.requester).import_(self.id, slug, content, **attrs)
-
-    def list_wikipages(self):
-        """
-        Get the list of :class:`WikiPage` resources for the project.
-        """
-        return WikiPages(self.requester).list(project=self.id)
-
-    def add_wikilink(self, title, href, **attrs):
-        """
-        Add a Wiki link to the project and returns a :class:`WikiLink` object.
-
-        :param title: title of :class:`WikiLink`
-        :param href: href of :class:`WikiLink`
-        :param attrs: optional attributes for :class:`WikiLink`
-        """
-        return WikiLinks(self.requester).create(self.id, title, href, **attrs)
-
-    def import_wikilink(self, title, href, **attrs):
-        """
-        Import a Wiki link and return a :class:`WikiLink` object.
-
-        :param title: title of :class:`WikiLink`
-        :param href: href of :class:`WikiLink`
-        :param attrs: optional attributes for :class:`WikiLink`
-        """
-        return WikiLinks(self.requester).import_(self.id, title, href, **attrs)
-
-    def list_wikilinks(self):
-        """
-        Get the list of :class:`WikiLink` resources for the project.
-        """
-        return WikiLinks(self.requester).list(project=self.id)
-
-    def add_issue_attribute(self, name, **attrs):
-        """
-        Add a new Issue attribute and return a :class:`IssueAttribute` object.
-
-        :param name: name of :class:`IssueAttribute`
-        :param attrs: optional attributes for :class:`IssueAttribute`
-        """
-        return IssueAttributes(self.requester).create(self.id, name, **attrs)
-
-    def list_issue_attributes(self):
-        """
-        Get the list of :class:`IssueAttribute` resources for the project.
-        """
-        return IssueAttributes(self.requester).list(project=self.id)
-
-    def add_task_attribute(self, name, **attrs):
-        """
-        Add a new Task attribute and return a :class:`TaskAttribute` object.
-
-        :param name: name of :class:`TaskAttribute`
-        :param attrs: optional attributes for :class:`TaskAttribute`
-        """
-        return TaskAttributes(self.requester).create(self.id, name, **attrs)
-
-    def list_task_attributes(self):
-        """
-        Get the list of :class:`TaskAttribute` resources for the project.
-        """
-        return TaskAttributes(self.requester).list(project=self.id)
-
-    def add_user_story_attribute(self, name, **attrs):
-        """
-        Add a new User Story attribute and return a
-        :class:`UserStoryAttribute` object.
-
-        :param name: name of :class:`UserStoryAttribute`
-        :param attrs: optional attributes for :class:`UserStoryAttribute`
-        """
-        return UserStoryAttributes(self.requester).create(self.id, name, **attrs)
-
-    def list_user_story_attributes(self):
-        """
-        Get the list of :class:`UserStoryAttribute` resources for the project.
-        """
-        return UserStoryAttributes(self.requester).list(project=self.id)
-
     def list_epic_attributes(self):
         """
         Get the list of :class:`EpicAttribute` resources for the project.
         """
         return EpicAttributes(self.requester).list(project=self.id)
 
-    def add_webhook(self, name, url, key, **attrs):
+    def list_user_stories(self, **queryparams):
         """
-        Add a new Webhook and return a :class:`Webhook` object.
+        Returns the :class:`UserStory` list of the project.
+        """
+        return UserStories(self.requester).list(project=self.id, **queryparams)
 
-        :param name: name of :class:`Webhook`
-        :param url: payload url of :class:`Webhook`
-        :param key: secret key of :class:`Webhook`
-        :param attrs: optional attributes for :class:`Webhook`
+    def issues_stats(self):
         """
-        return Webhooks(self.requester).create(self.id, name, url, key, **attrs)
-
-    def list_webhooks(self):
+        Get stats for issues of the project
         """
-        Get the list of :class:`Webhook` resources for the project.
-        """
-        return Webhooks(self.requester).list(project=self.id)
-
-    def add_tag(self, tag, color=None):
-        """
-        Add a new tag and return a response object.
-
-        :param tag: name of the tag
-        :param color: optional color of the tag
-        """
-        attrs = {"tag": tag}
-        if color:
-            attrs["color"] = color
-        response = self.requester.post("/{}/{}/create_tag".format(self.endpoint, self.id), payload=attrs)
-        return response
-
-    def list_tags(self):
-        """
-        Get the list of tags for the project.
-        """
-        response = self.requester.get("/{}/{}/tags_colors".format(self.endpoint, self.id))
+        response = self.requester.get("/{endpoint}/{id}/issues_stats", endpoint=self.endpoint, id=self.id)
         return response.json()
 
     def duplicate(self, name, description, is_private=False, users=[], **attrs):
@@ -1767,6 +1653,120 @@ class Project(InstanceResource):
         attrs.update({"name": name, "description": description, "is_private": is_private, "users": users})
         response = self.requester.post("/{endpoint}/{id}/duplicate", payload=attrs, endpoint=self.endpoint, id=self.id)
         return self.parse(self.requester, response.json())
+
+    def list_tags(self):
+        """
+        Get the list of tags for the project.
+        """
+        response = self.requester.get("/{}/{}/tags_colors".format(self.endpoint, self.id))
+        return response.json()
+
+    def import_wikilink(self, title, href, **attrs):
+        """
+        Import a Wiki link and return a :class:`WikiLink` object.
+
+        :param title: title of :class:`WikiLink`
+        :param href: href of :class:`WikiLink`
+        :param attrs: optional attributes for :class:`WikiLink`
+        """
+        return WikiLinks(self.requester).import_(self.id, title, href, **attrs)
+
+    def add_milestone(self, name, estimated_start, estimated_finish, **attrs):
+        """
+        Add a Milestone to the project and returns a :class:`Milestone` object.
+
+        :param name: name of :class:`Milestone`
+        :param estimated_start: estimated start time of the
+                                :class:`Milestone`
+        :param estimated_finish: estimated finish time of the
+                                 :class:`Milestone`
+        :param attrs: optional attributes for :class:`Milestone`
+        """
+        return Milestones(self.requester).create(self.id, name, estimated_start, estimated_finish, **attrs)
+
+    def list_issues(self):
+        """
+        Returns the :class:`Issue` list of the project.
+        """
+        return Issues(self.requester).list(project=self.id)
+
+    def add_user_story(self, subject, **attrs):
+        """
+        Adds a :class:`UserStory` and returns a :class:`UserStory` resource.
+
+        :param subject: subject of :class:`UserStory`
+        :param attrs: other :class:`UserStory` attributes
+        """
+        return UserStories(self.requester).create(self.id, subject, **attrs)
+
+    def get_epic_by_ref(self, ref):
+        """
+        Get a :class:`Epic` by ref.
+
+        :param ref: :class:`Epic` reference
+        """
+        response = self.requester.get(
+            "/{endpoint}/by_ref?ref={ep_ref}&project={project_id}",
+            endpoint=Epic.endpoint,
+            ep_ref=ref,
+            project_id=self.id,
+        )
+        return Epic.parse(self.requester, response.json())
+
+    def list_issue_statuses(self):
+        """
+        Get the list of :class:`IssueStatus` resources for the project.
+        """
+        return IssueStatuses(self.requester).list(project=self.id)
+
+    def list_milestones(self, **queryparams):
+        """
+        Get the list of :class:`Milestone` resources for the project.
+        """
+        return Milestones(self.requester).list(project=self.id, **queryparams)
+
+    def add_issue_status(self, name, **attrs):
+        """
+        Add a Issue status to the project and returns a
+        :class:`IssueStatus` object.
+
+        :param name: name of :class:`IssueStatus`
+        :param attrs: optional attributes for :class:`IssueStatus`
+        """
+        return IssueStatuses(self.requester).create(self.id, name, **attrs)
+
+    def list_issue_types(self):
+        """
+        Get the list of :class:`IssueType` resources for the project.
+        """
+        return IssueTypes(self.requester).list(project=self.id)
+
+    def get_issue_by_ref(self, ref):
+        """
+        Get a :class:`Issue` by ref.
+
+        :param ref: :class:`Issue` reference
+        """
+        response = self.requester.get(
+            "/{endpoint}/by_ref?ref={us_ref}&project={project_id}",
+            endpoint=Issue.endpoint,
+            us_ref=ref,
+            project_id=self.id,
+        )
+        return Issue.parse(self.requester, response.json())
+
+    def import_issue(self, subject, priority, status, issue_type, severity, **attrs):
+        """
+        Import and issue and returns a :class:`Issue` resource.
+
+        :param subject: subject of :class:`Issue`
+        :param priority: priority of :class:`Issue`
+        :param status: status of :class:`Issue`
+        :param issue_type: issue type of :class:`Issue`
+        :param severity: severity of :class:`Issue`
+        :param attrs: optional :class:`Issue` attributes
+        """
+        return Issues(self.requester).import_(self.id, subject, priority, status, issue_type, severity, **attrs)
 
 
 class Projects(ListResource):
