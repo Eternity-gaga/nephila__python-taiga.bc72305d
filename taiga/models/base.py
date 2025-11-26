@@ -207,10 +207,3 @@ class InstanceResource(Resource):
 
     def __str__(self):
         return self._rp()
-
-    def _rp(self):
-        attr = getattr(self, self.repr_attribute, None)
-        if attr:
-            return "{}".format(attr)
-        else:
-            return repr(self)
