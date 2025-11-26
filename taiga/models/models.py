@@ -734,8 +734,9 @@ class TaskStatuses(MoveOnDestroyMixinList, ListResource):
         :param name: name of :class:`TaskStatus`
         :param attrs: optional attributes of :class:`TaskStatus`
         """
+        result = self._new_resource(payload=attrs)
         attrs.update({"project": project, "name": name})
-        return self._new_resource(payload=attrs)
+        return result
 
 
 class TaskAttachment(Attachment):
