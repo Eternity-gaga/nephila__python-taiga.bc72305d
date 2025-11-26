@@ -245,10 +245,7 @@ class Attachments(ListResource):
         if isinstance(attached_file, IOBase):
             attachment = attached_file
         elif isinstance(attached_file, str):
-            try:
-                attachment = open(attached_file, "rb")
-            except OSError:
-                raise exceptions.TaigaException("Attachment must be a IOBase or a path to an existing file")
+            pass
         else:
             raise exceptions.TaigaException("Attachment must be a IOBase or a path to an existing file")
 
