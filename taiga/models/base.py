@@ -36,6 +36,33 @@ class ListResource(Resource):
     :param requester: :class:`Requester` instance
     """
 
+    def parse_list(self, entries):
+        """Parse a JSON array into a list of model instances."""
+        result_entries = SearchableList()
+        for entry in entries:
+            result_entries.append(self.instance.parse(self.requester, entry))
+        return result_entries
+
+    def delete(self, resource_id, query=None):
+        self.requester.delete("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id, query=query)
+        return self
+
+    def _new_resource(self, **attrs):
+        response = self.requester.post(self.instance.endpoint, **attrs)
+        return self.instance.parse(self.requester, response.json())
+
+    def get(self, resource_id):
+        response = self.requester.get("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id)
+        return self.instance.parse(self.requester, response.json())
+
+    @classmethod
+    def parse(cls, requester, entries):
+        """Parse a JSON array into a list of model instances."""
+        result_entries = SearchableList()
+        for entry in entries:
+            result_entries.append(cls.instance.parse(requester, entry))
+        return result_entries
+
     def list(self, pagination=True, page_size=None, page=None, **queryparams):  # noqa: A003
         """
         Retrieves a list of objects.
@@ -87,33 +114,6 @@ class ListResource(Resource):
             else:
                 next_page = None
         return objects
-
-    def get(self, resource_id):
-        response = self.requester.get("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id)
-        return self.instance.parse(self.requester, response.json())
-
-    def delete(self, resource_id, query=None):
-        self.requester.delete("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id, query=query)
-        return self
-
-    def _new_resource(self, **attrs):
-        response = self.requester.post(self.instance.endpoint, **attrs)
-        return self.instance.parse(self.requester, response.json())
-
-    @classmethod
-    def parse(cls, requester, entries):
-        """Parse a JSON array into a list of model instances."""
-        result_entries = SearchableList()
-        for entry in entries:
-            result_entries.append(cls.instance.parse(requester, entry))
-        return result_entries
-
-    def parse_list(self, entries):
-        """Parse a JSON array into a list of model instances."""
-        result_entries = SearchableList()
-        for entry in entries:
-            result_entries.append(self.instance.parse(self.requester, entry))
-        return result_entries
 
 
 class InstanceResource(Resource):
