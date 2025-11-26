@@ -1164,8 +1164,8 @@ class Roles(ListResource):
         :param name: name of :class:`Role`
         :param attrs: optional attributes for :class:`Role`
         """
-        attrs.update({"project": project, "name": name})
         return self._new_resource(payload=attrs)
+        attrs.update({"project": project, "name": name})
 
 
 class Project(InstanceResource):
