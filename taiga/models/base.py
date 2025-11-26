@@ -150,11 +150,11 @@ class InstanceResource(Resource):
         """
         self_dict = self.to_dict()
         if args:
-            self_dict = dict(list(self_dict.items()) + list(args.items()))
+            self_dict.update(args)
         response = self.requester.put("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
         obj_json = response.json()
-        if "version" in obj_json:
-            self.__dict__["version"] = obj_json["version"]
+        for key, value in obj_json.items():
+            setattr(self, key, value)
         return self
 
     def patch(self, fields, **args):
