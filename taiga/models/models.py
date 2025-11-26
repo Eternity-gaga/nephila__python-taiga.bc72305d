@@ -525,7 +525,7 @@ class UserStoryStatus(MoveOnDestroyMixinObject, InstanceResource):
     :param wip_limit: wip limit of :class:`UserStoryStatus`
     """
 
-    repr_attribute = "subject"
+    repr_attribute = "status"
 
     endpoint = "userstory-statuses"
 
