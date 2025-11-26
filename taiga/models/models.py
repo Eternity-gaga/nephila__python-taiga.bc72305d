@@ -1413,7 +1413,8 @@ class Project(InstanceResource):
         """
         return Issues(self.requester).create(self.id, subject, priority, status, issue_type, severity, **attrs)
 
-    def import_issue(self, subject, priority, status, issue_type, severity, **attrs):
+    def import_issue(self, subject, priority, status, issue_type, severity, **attrs
+        ):
         """
         Import and issue and returns a :class:`Issue` resource.
 
@@ -1424,7 +1425,22 @@ class Project(InstanceResource):
         :param severity: severity of :class:`Issue`
         :param attrs: optional :class:`Issue` attributes
         """
-        return Issues(self.requester).import_(self.id, subject, priority, status, issue_type, severity, **attrs)
+        attrs.update({
+            "project": self.id,
+            "subject": subject,
+            "priority": priority,
+            "status": status,
+            "type": issue_type,
+            "severity": severity
+        })
+        response = self.requester.post(
+            "/{endpoint}/{id}/{type}", 
+            endpoint="importer", 
+            id=self.id, 
+            type="issue", 
+            payload=attrs
+        )
+        return Issues(self.requester).instance.parse(self.requester, response.json())
 
     def list_issues(self):
         """
