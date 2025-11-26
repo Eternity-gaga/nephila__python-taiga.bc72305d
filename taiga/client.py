@@ -208,8 +208,6 @@ class TaigaAPI:
             response = requests.post(full_url, data=json.dumps(payload), headers=headers, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "POST")
-        if response.status_code != 200:
-            raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
         self.token = response.json()["auth_token"]
         self.token_refresh = response.json()["refresh"]
         self.raw_request = RequestMaker("/api/v1", self.host, self.token, "Bearer", self.tls_verify)
