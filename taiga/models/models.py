@@ -1814,7 +1814,6 @@ class WikiAttachments(Attachments):
     """
     WikiAttachments factory
     """
-
     instance = WikiAttachment
 
 
