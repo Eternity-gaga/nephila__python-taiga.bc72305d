@@ -68,13 +68,12 @@ class RequestMaker:
         return 400 <= response.status_code <= 500
 
     def headers(self, paginate=True):
+        """TODO: Implement this function"""
         headers = {
-            "Content-type": "application/json",
             "Authorization": "{} {}".format(self.token_type, self.token),
+            "Content-Type": "application/json"
         }
-        if self.enable_pagination and paginate:
-            headers["x-lazy-pagination"] = "True"
-        else:
+        if not paginate or not self.enable_pagination:
             headers["x-disable-pagination"] = "True"
         return headers
 
