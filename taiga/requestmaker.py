@@ -15,7 +15,7 @@ class RequestCacheException(Exception):  # noqa: N818
     pass
 
 
-class RequestCacheMissingException(RequestCacheException):  # noqa: N818
+class RequestCacheMissingException(Exception):  # noqa: N818
     pass
 
 
@@ -25,7 +25,7 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 class RequestCache:
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        self._valid_time = valid_time * 60
         self._cache = {}
 
     def put(self, key, value):
