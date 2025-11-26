@@ -1168,7 +1168,7 @@ class Roles(ListResource):
         return self._new_resource(payload=attrs)
 
 
-class Project(InstanceResource):
+class Project():
     """Taiga project model
 
     :param requester: :class:`Requester` instance
