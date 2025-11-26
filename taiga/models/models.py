@@ -1927,12 +1927,30 @@ class History(InstanceResource):
     """
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.issue = HistoryIssue(self.requester)
-        self.task = HistoryTask(self.requester)
-        self.user_story = HistoryUserStory(self.requester)
-        self.wiki = HistoryWiki(self.requester)
-        self.epic = HistoryEpic(self.requester)
+        """Initialize a History instance
+        
+        Args:
+            *args: Variable length argument list
+            **kwargs: Arbitrary keyword arguments
+        """
+        super(History, self).__init__(*args, **kwargs)
+        
+    def get(self, resource_id):
+        """
+        Get history entries for a resource
+        
+        Args:
+            resource_id: ID of the resource to get history for
+            
+        Returns:
+            List of history entries
+        """
+        response = self.requester.get(
+            "/{endpoint}/{id}", 
+            endpoint=self.endpoint, 
+            id=resource_id
+        )
+        return response.json()
 
 
 class HistoryEntity:
