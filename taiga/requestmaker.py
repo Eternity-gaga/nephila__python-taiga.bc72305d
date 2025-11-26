@@ -25,7 +25,7 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 class RequestCache:
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        self._valid_time = valid_time * 60
         self._cache = {}
 
     def put(self, key, value):
@@ -57,7 +57,7 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
-        if not self.tls_verify:
+        if self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
     @property
