@@ -1741,11 +1741,17 @@ class Project(InstanceResource):
         :param tag: name of the tag
         :param color: optional color of the tag
         """
-        attrs = {"tag": tag}
-        if color:
-            attrs["color"] = color
-        response = self.requester.post("/{}/{}/create_tag".format(self.endpoint, self.id), payload=attrs)
-        return response
+        payload = {"tag": tag}
+        if color is not None:
+            payload["color"] = color
+    
+        response = self.requester.post(
+            "/{endpoint}/{id}/create_tag",
+            endpoint=self.endpoint,
+            id=self.id,
+            payload=payload
+        )
+        return response.json()
 
     def list_tags(self):
         """
