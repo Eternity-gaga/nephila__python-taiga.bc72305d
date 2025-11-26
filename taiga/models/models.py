@@ -935,30 +935,14 @@ class Issue(CustomAttributeResource, CommentableResource):
     :param watchers: array of watchers id
     :param due_date: :class:`Issue` due date
     """
-
-    endpoint = "issues"
-
-    repr_attribute = "subject"
-    element_type = "Issue"
-    element_shortcut = "issue"
-
-    allowed_params = [
-        "assigned_to",
-        "blocked_note",
-        "description",
-        "version",
-        "is_blocked",
-        "is_closed",
-        "milestone",
-        "project",
-        "status",
-        "severity",
-        "priority",
-        "type",
-        "subject",
-        "tags",
-        "watchers",
-    ]
+    endpoint = 'issues'
+    repr_attribute = 'subject'
+    element_type = 'Issue'
+    element_shortcut = 'issue'
+    allowed_params = ['assigned_to', 'blocked_note', 'description',
+        'version', 'is_blocked', 'is_closed', 'milestone', 'project',
+        'status', 'severity', 'priority', 'type', 'subject', 'tags', 'watchers'
+        ]
 
     def list_attachments(self):
         """
