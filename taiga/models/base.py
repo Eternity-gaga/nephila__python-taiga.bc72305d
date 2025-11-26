@@ -60,10 +60,6 @@ class ListResource(Resource):
         :return: <SearchableList>
         """
         if page_size and pagination:
-            try:
-                page_size = int(page_size)
-            except (ValueError, TypeError):
-                page_size = 100
             queryparams["page_size"] = page_size
         if page and pagination:
             queryparams["page"] = page
