@@ -150,7 +150,7 @@ class Membership(InstanceResource):
 
     allowed_params = ["email", "role", "project"]
 
-    repr_attribute = "email"
+    repr_attribute = "role"
 
 
 class Memberships(ListResource):
