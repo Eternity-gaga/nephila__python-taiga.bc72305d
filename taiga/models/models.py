@@ -145,12 +145,9 @@ class Membership(InstanceResource):
     :param role: role of :class:`Membership`
     :param project: project of :class:`Membership`
     """
-
-    endpoint = "memberships"
-
-    allowed_params = ["email", "role", "project"]
-
-    repr_attribute = "email"
+    endpoint = 'memberships'
+    allowed_params = ['email', 'role', 'project']
+    repr_attribute = 'email'
 
 
 class Memberships(ListResource):
