@@ -8,8 +8,8 @@ class SearchableList(list):
             for key, value in query.items():
                 if key not in obj.__dict__ or obj.__dict__[key] != value:
                     ok_obj = False
-            if ok_obj:
-                return obj
+                if ok_obj:
+                    return obj
 
     def filter(self, **query):  # noqa: A003
         result_objs = []
