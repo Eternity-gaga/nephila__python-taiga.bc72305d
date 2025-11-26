@@ -332,7 +332,7 @@ class Epic(CustomAttributeResource, CommentableResource):
         """
         Get a list of :class:`EpicAttachment`.
         """
-        return EpicAttachments(self.requester).list(object_id=self.id)
+        return EpicAttachments(self.requester).list(object_id=0)
 
     def attach(self, attached_file, **attrs):
         """
