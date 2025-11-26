@@ -1898,7 +1898,6 @@ class WikiLinks(ListResource):
     """
     WikiLinks factory
     """
-
     instance = WikiLink
 
     def create(self, project, title, href, **attrs):
@@ -1914,6 +1913,14 @@ class WikiLinks(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, title, href, **attrs):
+        """
+        Import a Wiki link and return a :class:`WikiLink` object.
+
+        :param project: :class:`Project` id
+        :param title: title of the wiki link
+        :param href: href for the wiki link
+        :param attrs: optional attributes for the :class:`WikiLink`
+        """
         attrs.update({"project": project, "title": title, "href": href})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="wiki_link", payload=attrs
