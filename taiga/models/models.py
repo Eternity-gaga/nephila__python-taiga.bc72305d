@@ -653,7 +653,7 @@ class Milestone(InstanceResource):
         """
         Get the stats for the current :class:`Milestone`
         """
-        response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id=self.id)
+        response = self.requester.get("/{endpoint}/{id}/stats", endpoint=self.endpoint, id="{id}")
         return response.json()
 
 
