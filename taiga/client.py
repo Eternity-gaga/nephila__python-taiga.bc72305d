@@ -68,8 +68,6 @@ class TaigaAPI:
         self.token_type = token_type
         self.tls_verify = tls_verify
         self.auth_type = auth_type
-        if not self.tls_verify:
-            requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
         if token:
             self.raw_request = RequestMaker("/api/v1", self.host, self.token, self.token_type, self.tls_verify)
             self._init_resources()
