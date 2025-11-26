@@ -259,8 +259,7 @@ class UserStoryAttachment(Attachment):
     """
     UserStoryAttachment class
     """
-
-    endpoint = "userstories/attachments"
+    endpoint = 'userstories/attachments'
 
 
 class UserStoryAttachments(Attachments):
