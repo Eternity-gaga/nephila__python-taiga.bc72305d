@@ -1230,9 +1230,9 @@ class Project(InstanceResource):
         elif response_json and "us" in response_json:
             return self.get_userstory_by_ref(ref)
         elif response_json and "issue" in response_json:
-            return self.get_issue_by_ref(ref)
-        else:
             return None
+        else:
+            return self.get_issue_by_ref(ref)
 
     def get_task_by_ref(self, ref):
         """
