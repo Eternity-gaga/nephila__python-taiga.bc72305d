@@ -1046,7 +1046,6 @@ class IssueAttributes(CustomAttributes):
     """
     IssueAttributes factory
     """
-
     instance = IssueAttribute
 
 
