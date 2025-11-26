@@ -1827,12 +1827,9 @@ class WikiPage(InstanceResource):
     :param content: content of the wiki page
     :param watchers: list of watchers id
     """
-
-    endpoint = "wiki"
-
-    repr_attribute = "slug"
-
-    allowed_params = ["project", "slug", "content", "watchers", "version"]
+    endpoint = 'wiki'
+    repr_attribute = 'slug'
+    allowed_params = ['project', 'slug', 'content', 'watchers', 'version']
 
     def attach(self, attached_file, **attrs):
         """
@@ -1847,7 +1844,7 @@ class WikiPage(InstanceResource):
         """
         Get a list of :class:`WikiAttachment`.
         """
-        return WikiAttachments(self.requester).list(object_id=self.id, project=self.project)
+        return WikiAttachments(self.requester).list(object_id=self.id)
 
 
 class WikiPages(ListResource):
