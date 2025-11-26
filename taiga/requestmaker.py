@@ -15,7 +15,7 @@ class RequestCacheException(Exception):  # noqa: N818
     pass
 
 
-class RequestCacheMissingException(RequestCacheException):  # noqa: N818
+class RequestCacheMissingException(Exception):  # noqa: N818
     pass
 
 
@@ -25,8 +25,9 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 class RequestCache:
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        """TODO: Implement this function"""
         self._cache = {}
+        self._valid_time = valid_time
 
     def put(self, key, value):
         self._cache[key] = {"time": time.time(), "value": value}
@@ -36,12 +37,17 @@ class RequestCache:
             del self._cache[key]
 
     def get(self, key):
+        """TODO: Implement this function"""
         if key not in self._cache:
-            raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+            raise RequestCacheMissingException("Key not found in cache")
+    
+        cached_item = self._cache[key]
+        current_time = time.time()
+        if current_time > cached_item["time"] + self._valid_time:
             self.remove(key)
-            raise RequestCacheInvalidException()
-        return self._cache[key]["value"]
+            raise RequestCacheInvalidException("Cached value has expired")
+    
+        return cached_item["value"]
 
 
 class RequestMakerException(Exception):  # noqa: N818
@@ -101,8 +107,8 @@ class RequestMaker:
                 result = requests.get(
                     full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
                 )
-            if cache:
-                self._cache.put(full_url, result)
+                if cache:
+                    self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
@@ -146,7 +152,6 @@ class RequestMaker:
 
     def put(self, uri, payload=None, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.put(
                 full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
             )

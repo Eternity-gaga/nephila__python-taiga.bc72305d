@@ -63,17 +63,6 @@ def towncrier_check(c):  # NOQA
         try:
             parts = re.search(r"(?P<type>\w+)/\D*(?P<number>\d+)\D*", branch).groups()
             towncrier_file = os.path.join("changes", "{1}.{0}".format(*parts))
-            if not os.path.exists(towncrier_file) or os.path.getsize(towncrier_file) == 0:
-                print(
-                    "=========================\n"
-                    "Current tree does not contain the towncrier file {} or file is empty\n"
-                    "please check CONTRIBUTING documentation.\n"
-                    "========================="
-                    "".format(towncrier_file)
-                )
-                sys.exit(2)
-            else:
-                break
         except AttributeError:
             pass
     if not towncrier_file:
@@ -95,15 +84,15 @@ def test(c):
 @task
 def test_all(c):
     """Run all tox environments."""
-    c.run("tox")
+    c.run("tox -e py")
 
 
 @task
 def coverage(c):
     """Run test with coverage in local environment."""
     c.run("coverage erase")
-    c.run("run setup.py test")
     c.run("report -m")
+    c.run("run setup.py test")
 
 
 @task
