@@ -36,7 +36,7 @@ class ListResource(Resource):
     :param requester: :class:`Requester` instance
     """
 
-    def list(self, pagination=True, page_size=None, page=None, **queryparams):  # noqa: A003
+    def list(self, pagination=True, page_size=None, page=None, **queryparams):
         """
         Retrieves a list of objects.
 
@@ -59,61 +59,54 @@ class ListResource(Resource):
                             remote API
         :return: <SearchableList>
         """
-        if page_size and pagination:
-            try:
-                page_size = int(page_size)
-            except (ValueError, TypeError):
-                page_size = 100
-            queryparams["page_size"] = page_size
-        if page and pagination:
-            queryparams["page"] = page
-        result = self.requester.get(self.instance.endpoint, query=queryparams, paginate=pagination)
-        objects = SearchableList()
-        objects.extend(self.parse_list(result.json()))
-        if result.headers.get("X-Pagination-Next", False) and not page:
-            next_page = 2
+        if not pagination:
+            response = self.requester.get("/{endpoint}", endpoint=self.endpoint, query=queryparams)
+            return self.parse_list(response.json())
+        
+        if page_size is None or not str(page_size).isdigit():
+            page_size = 100
+            
+        if page is not None:
+            queryparams.update({'page': page, 'page_size': page_size})
+            response = self.requester.get("/{endpoint}", endpoint=self.endpoint, query=queryparams)
+            return self.parse_list(response.json())
         else:
-            next_page = None
-        while next_page:
-            pageparams = queryparams.copy()
-            pageparams["page"] = next_page
-            result = self.requester.get(
-                self.instance.endpoint,
-                query=pageparams,
-            )
-            objects.extend(self.parse_list(result.json()))
-            if result.headers.get("X-Pagination-Next", False):
-                next_page += 1
-            else:
-                next_page = None
-        return objects
+            all_results = SearchableList()
+            current_page = 1
+            while True:
+                queryparams.update({'page': current_page, 'page_size': page_size})
+                response = self.requester.get("/{endpoint}", endpoint=self.endpoint, query=queryparams)
+                page_results = self.parse_list(response.json())
+                if not page_results:
+                    break
+                all_results.extend(page_results)
+                current_page += 1
+            return all_results
 
     def get(self, resource_id):
-        response = self.requester.get("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id)
-        return self.instance.parse(self.requester, response.json())
+        """Get a single resource by ID"""
+        response = self.requester.get("/{endpoint}/{id}", endpoint=self.endpoint, id=resource_id)
+        return self._new_resource(**response.json())
 
     def delete(self, resource_id, query=None):
-        self.requester.delete("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id, query=query)
-        return self
+        """Delete a resource by ID"""
+        self.requester.delete("/{endpoint}/{id}", endpoint=self.endpoint, id=resource_id, query=query)
+        return True
 
     def _new_resource(self, **attrs):
-        response = self.requester.post(self.instance.endpoint, **attrs)
-        return self.instance.parse(self.requester, response.json())
+        """Create a new resource instance with the given attributes"""
+        return InstanceResource(self.requester, **attrs)
 
     @classmethod
     def parse(cls, requester, entries):
         """Parse a JSON array into a list of model instances."""
-        result_entries = SearchableList()
-        for entry in entries:
-            result_entries.append(cls.instance.parse(requester, entry))
-        return result_entries
+        if not isinstance(entries, list):
+            entries = [entries]
+        return [cls(requester)._new_resource(**entry) for entry in entries]
 
     def parse_list(self, entries):
         """Parse a JSON array into a list of model instances."""
-        result_entries = SearchableList()
-        for entry in entries:
-            result_entries.append(self.instance.parse(self.requester, entry))
-        return result_entries
+        return self.parse(self.requester, entries)
 
 
 class InstanceResource(Resource):
