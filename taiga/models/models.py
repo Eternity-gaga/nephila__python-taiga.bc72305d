@@ -393,7 +393,7 @@ class EpicStatuses(MoveOnDestroyMixinList, ListResource):
         :param name: name of :class:`EpicStatus`
         :param attrs: optional attributes of :class:`EpicStatus`
         """
-        attrs.update({"project": project, "name": name})
+        attrs.update({"name": name})
         return self._new_resource(payload=attrs)
 
 
