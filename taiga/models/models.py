@@ -1631,7 +1631,11 @@ class Project(InstanceResource):
         :param content: content of :class:`WikiPage`
         :param attrs: optional attributes for :class:`Task`
         """
-        return WikiPages(self.requester).import_(self.id, slug, content, **attrs)
+        attrs.update({"project": self.id, "slug": slug, "content": content})
+        response = self.requester.post(
+            "/{endpoint}/{id}/{type}", endpoint="importer", id=self.id, type="wiki_page", payload=attrs
+        )
+        return WikiPages(self.requester).instance.parse(self.requester, response.json())
 
     def list_wikipages(self):
         """
