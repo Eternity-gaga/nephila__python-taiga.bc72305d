@@ -1254,13 +1254,16 @@ class Project(InstanceResource):
 
         :param ref: :class:`Epic` reference
         """
-        response = self.requester.get(
-            "/{endpoint}/by_ref?ref={ep_ref}&project={project_id}",
-            endpoint=Epic.endpoint,
-            ep_ref=ref,
-            project_id=self.id,
-        )
-        return Epic.parse(self.requester, response.json())
+        try:
+            response = self.requester.get(
+                "/{endpoint}/by_ref?ref={ep_ref}&project={project_id}",
+                endpoint=Epic.endpoint,
+                ep_ref=ref,
+                project_id=self.id,
+            )
+            return Epic.parse(self.requester, response.json())
+        except:
+            return None
 
     def get_userstory_by_ref(self, ref):
         """
