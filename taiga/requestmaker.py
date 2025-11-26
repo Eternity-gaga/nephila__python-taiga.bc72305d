@@ -57,7 +57,7 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
-        if not self.tls_verify:
+        if self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
     @property
@@ -105,10 +105,6 @@ class RequestMaker:
                 self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "GET")
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
         if files:
@@ -136,7 +132,7 @@ class RequestMaker:
     def delete(self, uri, query=None, **parameters):
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
+            result = requests.delete(full_url, headers=self.headers(), params={}, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
         if not self.is_bad_response(result):
