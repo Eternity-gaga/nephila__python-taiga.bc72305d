@@ -2057,7 +2057,6 @@ class Webhooks(ListResource):
     """
     Webhooks factory
     """
-
     instance = Webhook
 
     def create(self, project, name, url, key, **attrs):
