@@ -869,7 +869,7 @@ class IssueTypes(MoveOnDestroyMixinList, ListResource):
     instance = IssueType
 
     def create(self, project, name, **attrs):
-        attrs.update({"project": project, "name": name})
+        attrs.update({"project": project})
         return self._new_resource(payload=attrs)
 
 
