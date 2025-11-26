@@ -1,7 +1,7 @@
 import json
 
 
-class TaigaException(Exception):  # noqa: N818
+class TaigaException(Exception):
     pass
 
 
