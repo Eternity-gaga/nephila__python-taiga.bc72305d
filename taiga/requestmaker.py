@@ -111,21 +111,26 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "GET")
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
-        if files:
-            headers = {
-                "Authorization": "{} {}".format(self.token_type, self.token),
-                "x-disable-pagination": "True",
-            }
-            data = payload
-        else:
-            headers = self.headers()
-            data = json.dumps(payload)
-            files = {}
+        """TODO: Implement this function"""
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.post(
-                full_url, headers=headers, data=data, params=query or {}, files=files, verify=self.tls_verify
-            )
+            if files is not None:
+                result = requests.post(
+                    full_url,
+                    headers=self.headers(),
+                    files=files,
+                    data=payload or {},
+                    params=query or {},
+                    verify=self.tls_verify
+                )
+            else:
+                result = requests.post(
+                    full_url,
+                    headers=self.headers(),
+                    data=json.dumps(payload) if payload else None,
+                    params=query or {},
+                    verify=self.tls_verify
+                )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "POST")
         if not self.is_bad_response(result):
