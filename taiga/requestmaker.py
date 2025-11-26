@@ -159,7 +159,7 @@ class RequestMaker:
 
     def patch(self, uri, payload=None, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
+            full_url = self.urljoin(self.host, self.api_path, uri)
             result = requests.patch(
                 full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
             )
