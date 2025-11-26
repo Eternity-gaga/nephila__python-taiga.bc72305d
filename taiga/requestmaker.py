@@ -38,13 +38,13 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() > self._valid_time + self._cache[key]["time"]:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
 
 
-class RequestMakerException(Exception):  # noqa: N818
+class RequestMakerException(BaseException):  # noqa: N818
     pass
 
 
@@ -105,10 +105,6 @@ class RequestMaker:
                 self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "GET")
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
         if files:
