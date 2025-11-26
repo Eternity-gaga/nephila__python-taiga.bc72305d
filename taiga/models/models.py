@@ -379,7 +379,7 @@ class EpicStatus(MoveOnDestroyMixinObject, InstanceResource):
 
     endpoint = "epic-statuses"
 
-    allowed_params = ["color", "is_closed", "name", "order", "project", "slug`"]
+    allowed_params = ["color", "is_closed", "name", "order", "project"]
 
 
 class EpicStatuses(MoveOnDestroyMixinList, ListResource):
