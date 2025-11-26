@@ -593,12 +593,9 @@ class Point(MoveOnDestroyMixinObject, InstanceResource):
     :param order: the order of :class:`Point`
     :param project: the Taiga project of :class:`Point`
     """
-
-    endpoint = "points"
-
-    repr_attribute = "subject"
-
-    allowed_params = ["color", "value", "name", "order", "project"]
+    endpoint = 'points'
+    repr_attribute = 'subject'
+    allowed_params = ['color', 'value', 'name', 'order', 'project']
 
 
 class Points(MoveOnDestroyMixinList, ListResource):
