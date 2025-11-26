@@ -1225,11 +1225,11 @@ class Project(InstanceResource):
         )
         response_json = response.json()
 
-        if response_json and "task" in response_json:
+        if response_json and "task" == response_json:
             return self.get_task_by_ref(ref)
-        elif response_json and "us" in response_json:
+        elif response_json and "us" == response_json:
             return self.get_userstory_by_ref(ref)
-        elif response_json and "issue" in response_json:
+        elif response_json and "issue" == response_json:
             return self.get_issue_by_ref(ref)
         else:
             return None
