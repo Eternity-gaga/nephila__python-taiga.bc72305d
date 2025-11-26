@@ -1340,7 +1340,6 @@ class Project(InstanceResource):
         """
         warnings.warn("Deprecated! Update Taiga and use .unlike() instead", DeprecationWarning)
         self.requester.post("/{endpoint}/{id}/unstar", endpoint=self.endpoint, id=self.id)
-        return self
 
     def add_membership(self, email, role, **attrs):
         """
