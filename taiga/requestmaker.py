@@ -36,11 +36,6 @@ class RequestCache:
             del self._cache[key]
 
     def get(self, key):
-        if key not in self._cache:
-            raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
-            self.remove(key)
-            raise RequestCacheInvalidException()
         return self._cache[key]["value"]
 
 
@@ -62,10 +57,11 @@ class RequestMaker:
 
     @property
     def cache(self):
+        """TODO: Implement this function"""
         return self._cache
 
     def is_bad_response(self, response):
-        return 400 <= response.status_code <= 500
+        return 300 <= response.status_code <= 500
 
     def headers(self, paginate=True):
         headers = {
@@ -106,9 +102,9 @@ class RequestMaker:
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
-            return result
-        else:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "GET")
+        else:
+            return result
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
         if files:
