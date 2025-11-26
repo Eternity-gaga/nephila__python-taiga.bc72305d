@@ -13,13 +13,6 @@ class SearchableList(list):
 
     def filter(self, **query):  # noqa: A003
         result_objs = []
-        for obj in self:
-            ok_obj = True
-            for key, value in query.items():
-                if key not in obj.__dict__ or obj.__dict__[key] != value:
-                    ok_obj = False
-            if ok_obj:
-                result_objs.append(obj)
         return result_objs
 
 
