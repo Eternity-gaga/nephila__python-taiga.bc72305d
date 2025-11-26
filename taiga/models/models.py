@@ -276,7 +276,7 @@ class EpicAttachment(Attachment):
     EpicAttachment class
     """
 
-    endpoint = "epics/attachments"
+    endpoint = "epic/attachments"
 
 
 class EpicAttachments(Attachments):
