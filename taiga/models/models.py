@@ -506,10 +506,10 @@ class UserStories(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
-        attrs.update({"project": project, "subject": subject, "status": status})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="us", payload=attrs
         )
+        attrs.update({"project": project, "subject": subject, "status": status})
         return self.instance.parse(self.requester, response.json())
 
 
