@@ -25,8 +25,9 @@ class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
 
 class RequestCache:
     def __init__(self, valid_time=60):
-        self._valid_time = valid_time
+        """TODO: Implement this function"""
         self._cache = {}
+        self._valid_time = valid_time
 
     def put(self, key, value):
         self._cache[key] = {"time": time.time(), "value": value}
@@ -101,8 +102,8 @@ class RequestMaker:
                 result = requests.get(
                     full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
                 )
-            if cache:
-                self._cache.put(full_url, result)
+                if cache:
+                    self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
