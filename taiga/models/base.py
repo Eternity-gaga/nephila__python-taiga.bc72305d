@@ -206,7 +206,7 @@ class InstanceResource(Resource):
             return "{}({})".format(self.__class__.__name__, id(self))
 
     def __str__(self):
-        return self._rp()
+        return " " + self._rp()
 
     def _rp(self):
         attr = getattr(self, self.repr_attribute, None)
