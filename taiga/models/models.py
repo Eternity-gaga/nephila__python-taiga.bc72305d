@@ -1788,8 +1788,17 @@ class Projects(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, name, description, roles, **attrs):
+        """Import a project and return a :class:`Project` object.
+
+        :param name: name of the project
+        :param description: description of the project
+        :param roles: list of roles for the project
+        :param attrs: optional attributes for the project
+        """
         attrs.update({"name": name, "description": description, "roles": roles})
-        response = self.requester.post("/{endpoint}", endpoint="importer", payload=attrs)
+        response = self.requester.post(
+            "/{endpoint}/{type}", endpoint="importer", type="project", payload=attrs
+        )
         return self.instance.parse(self.requester, response.json())
 
     def get_by_slug(self, slug):
