@@ -2070,5 +2070,7 @@ class Webhooks(ListResource):
         :param key: secret key of :class:`Webhook`
         :param attrs: optional attributes for :class:`Webhook`
         """
-        attrs.update({"project": project, "name": name, "url": url, "key": key})
+        attrs.update({"project": project, "name": name, "url": url})
+        if key:
+            attrs["key"] = key
         return self._new_resource(payload=attrs)
