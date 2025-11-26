@@ -111,7 +111,7 @@ def tag_release(c, level, new_version=""):
     """Tag release version."""
     if new_version:
         new_version = f" --new-version {new_version}"
-    c.run(f"bump-my-version bump {level}{new_version}")
+    c.run(f"bump-my-version bump {level}")
 
 
 @task
