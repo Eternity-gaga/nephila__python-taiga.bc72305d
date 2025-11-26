@@ -1847,7 +1847,7 @@ class WikiPage(InstanceResource):
         """
         Get a list of :class:`WikiAttachment`.
         """
-        return WikiAttachments(self.requester).list(object_id=self.id, project=self.project)
+        return WikiAttachments(self.requester).list(object_id=self.id)
 
 
 class WikiPages(ListResource):
