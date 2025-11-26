@@ -605,7 +605,6 @@ class Points(MoveOnDestroyMixinList, ListResource):
     """
     Points factory
     """
-
     instance = Point
 
     def create(self, project, name, value, **attrs):
