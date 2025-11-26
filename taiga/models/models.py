@@ -906,7 +906,7 @@ class IssueAttachment(Attachment):
     IssueAttachment model
     """
 
-    endpoint = "issues/attachments"
+    endpoint = "issue/attachments"
 
 
 class IssueAttachments(Attachments):
