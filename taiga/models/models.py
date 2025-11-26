@@ -750,7 +750,6 @@ class TaskAttachments(Attachments):
     """
     TaskAttachments factory
     """
-
     instance = TaskAttachment
 
 
