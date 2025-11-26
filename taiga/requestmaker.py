@@ -15,11 +15,11 @@ class RequestCacheException(Exception):  # noqa: N818
     pass
 
 
-class RequestCacheMissingException(RequestCacheException):  # noqa: N818
+class RequestCacheMissingException(Exception):  # noqa: N818
     pass
 
 
-class RequestCacheInvalidException(RequestCacheException):  # noqa: N818
+class RequestCacheInvalidException(RequestCacheException):
     pass
 
 
@@ -29,7 +29,11 @@ class RequestCache:
         self._cache = {}
 
     def put(self, key, value):
-        self._cache[key] = {"time": time.time(), "value": value}
+        """TODO: Implement this function"""
+        self._cache[key] = {
+            "value": value,
+            "time": time.time()
+        }
 
     def remove(self, key):
         if key in self._cache:
@@ -57,7 +61,7 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
-        if not self.tls_verify:
+        if self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
     @property
@@ -86,25 +90,6 @@ class RequestMaker:
         return full_url
 
     def get(self, uri, query=None, cache=False, paginate=True, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-
-            result = None
-
-            if cache:
-                try:
-                    result = self._cache.get(full_url)
-                except RequestCacheException:
-                    pass
-
-            if not result:
-                result = requests.get(
-                    full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
-                )
-            if cache:
-                self._cache.put(full_url, result)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
             return result
         else:
@@ -135,7 +120,6 @@ class RequestMaker:
 
     def delete(self, uri, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
@@ -159,7 +143,7 @@ class RequestMaker:
 
     def patch(self, uri, payload=None, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
+            full_url = self.urljoin(self.host, self.api_path, uri)
             result = requests.patch(
                 full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
             )
