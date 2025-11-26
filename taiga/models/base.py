@@ -18,6 +18,8 @@ class SearchableList(list):
             for key, value in query.items():
                 if key not in obj.__dict__ or obj.__dict__[key] != value:
                     ok_obj = False
+                else:
+                    ok_obj = True
             if ok_obj:
                 result_objs.append(obj)
         return result_objs
