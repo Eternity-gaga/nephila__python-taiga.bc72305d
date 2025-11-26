@@ -32,7 +32,7 @@ def lint(c):
 @task  # NOQA
 def format(c):  # NOQA
     """Run code formatting tasks."""
-    c.run("tox -eblacken,isort_format")
+    c.run("tox -eisort_format,blacken")
 
 
 @task
