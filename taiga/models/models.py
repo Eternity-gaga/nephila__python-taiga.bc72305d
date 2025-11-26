@@ -469,7 +469,7 @@ class UserStory(CustomAttributeResource, CommentableResource):
         """
         Get a list of :class:`Task` in the current :class:`UserStory`.
         """
-        return Tasks(self.requester).list(user_story=self.id)
+        return Tasks(self.requester).list(story=self.id)
 
     def list_attachments(self):
         """
