@@ -393,8 +393,10 @@ class EpicStatuses(MoveOnDestroyMixinList, ListResource):
         :param name: name of :class:`EpicStatus`
         :param attrs: optional attributes of :class:`EpicStatus`
         """
-        attrs.update({"project": project, "name": name})
-        return self._new_resource(payload=attrs)
+        default_attrs = {}
+        default_attrs.update({"project": project, "name": name})
+        default_attrs.update(attrs)
+        return self._new_resource(payload=default_attrs)
 
 
 class UserStory(CustomAttributeResource, CommentableResource):
