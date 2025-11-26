@@ -134,11 +134,6 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "POST")
 
     def delete(self, uri, query=None, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
         if not self.is_bad_response(result):
             return result
         else:
