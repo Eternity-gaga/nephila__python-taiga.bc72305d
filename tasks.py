@@ -148,4 +148,12 @@ def docserve(c):
 @task
 def deb(c):
     """Build debian package."""
-    c.run("debuild -us -uc -b")
+    # Clean any existing builds
+    c.run("python setup.py clean --all")
+    c.run("rm -rf deb_dist")
+    
+    # Build the source distribution
+    c.run("python setup.py sdist")
+    
+    # Build the Debian package
+    c.run("dpkg-buildpackage -uc -us")

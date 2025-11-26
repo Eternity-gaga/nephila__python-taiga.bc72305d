@@ -101,14 +101,14 @@ class RequestMaker:
                 result = requests.get(
                     full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
                 )
-            if cache:
-                self._cache.put(full_url, result)
+                if cache:
+                    self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
-            return result
-        else:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "GET")
+        else:
+            return result
 
     def post(self, uri, payload=None, query=None, files=None, **parameters):
         if files:
@@ -139,10 +139,6 @@ class RequestMaker:
             result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "DELETE")
 
     def put(self, uri, payload=None, query=None, **parameters):
         try:
@@ -152,10 +148,6 @@ class RequestMaker:
             )
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "PUT")
-        if not self.is_bad_response(result):
-            return result
-        else:
-            raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "PUT")
 
     def patch(self, uri, payload=None, query=None, **parameters):
         try:
