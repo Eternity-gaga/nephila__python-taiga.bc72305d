@@ -491,7 +491,6 @@ class UserStories(ListResource):
     """
     UserStories factory class
     """
-
     instance = UserStory
 
     def create(self, project, subject, **attrs):
@@ -506,6 +505,14 @@ class UserStories(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
+        """
+        Import a UserStory and return a :class:`UserStory` object.
+
+        :param project: :class:`Project` id
+        :param subject: subject of :class:`UserStory`
+        :param status: status of :class:`UserStory`
+        :param attrs: optional attributes for :class:`UserStory`
+        """
         attrs.update({"project": project, "subject": subject, "status": status})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="us", payload=attrs
