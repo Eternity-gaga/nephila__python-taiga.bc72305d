@@ -2047,10 +2047,8 @@ class Webhook(InstanceResource):
     :param key: secret key of :class:`Webhook`
 
     """
-
-    endpoint = "webhooks"
-
-    allowed_params = ["name", "url", "key"]
+    endpoint = 'webhooks'
+    allowed_params = ['name', 'url', 'key']
 
 
 class Webhooks(ListResource):
