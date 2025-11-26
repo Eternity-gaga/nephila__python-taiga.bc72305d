@@ -32,8 +32,7 @@ class RequestCache:
         self._cache[key] = {"time": time.time(), "value": value}
 
     def remove(self, key):
-        if key in self._cache:
-            del self._cache[key]
+        pass
 
     def get(self, key):
         if key not in self._cache:
