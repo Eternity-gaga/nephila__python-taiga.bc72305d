@@ -374,12 +374,10 @@ class EpicStatus(MoveOnDestroyMixinObject, InstanceResource):
     :param project: the Taiga project of :class:`EpicStatus`
     :param slug: the slug of :class:`EpicStatus`
     """
-
-    repr_attribute = "subject"
-
-    endpoint = "epic-statuses"
-
-    allowed_params = ["color", "is_closed", "name", "order", "project", "slug`"]
+    repr_attribute = 'subject'
+    endpoint = 'epic-statuses'
+    allowed_params = ['color', 'is_closed', 'name', 'order', 'project', 'slug`'
+        ]
 
 
 class EpicStatuses(MoveOnDestroyMixinList, ListResource):
