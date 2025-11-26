@@ -855,10 +855,8 @@ class IssueType(MoveOnDestroyMixinObject, InstanceResource):
     :param order: order of :class:`IssueType`
     :param project: the taiga project of :class:`IssueType`
     """
-
-    endpoint = "issue-types"
-
-    allowed_params = ["name", "color", "order", "project"]
+    endpoint = 'issue-types'
+    allowed_params = ['name', 'color', 'order', 'project']
 
 
 class IssueTypes(MoveOnDestroyMixinList, ListResource):
