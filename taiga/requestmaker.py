@@ -120,7 +120,7 @@ class RequestMaker:
         else:
             headers = self.headers()
             data = json.dumps(payload)
-            files = {}
+        files = {}
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.post(
