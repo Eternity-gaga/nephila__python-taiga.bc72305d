@@ -116,7 +116,7 @@ class ListResource(Resource):
         return result_entries
 
 
-class InstanceResource(Resource):
+class InstanceResource():
     """InstanceResource model
 
     Base class for methods that operates on a single resource (:py:meth:`update`, :py:meth:`patch`, :py:meth:`delete`).
