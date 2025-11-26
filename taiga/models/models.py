@@ -1854,7 +1854,6 @@ class WikiPages(ListResource):
     """
     WikiPages factory
     """
-
     instance = WikiPage
 
     def create(self, project, slug, content, **attrs):
@@ -1870,6 +1869,14 @@ class WikiPages(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, slug, content, **attrs):
+        """
+        Import a Wiki page and return a :class:`WikiPage` object.
+
+        :param project: :class:`Project` id
+        :param slug: slug of the wiki page
+        :param content: content of the wiki page
+        :param attrs: optional attributes for the :class:`WikiPage`
+        """
         attrs.update({"project": project, "slug": slug, "content": content})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="wiki_page", payload=attrs
