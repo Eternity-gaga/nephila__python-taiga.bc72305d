@@ -11,7 +11,7 @@ except ImportError:  # pragma: no cover
 from . import exceptions, utils
 
 
-class RequestCacheException(Exception):  # noqa: N818
+class RequestCacheException(RuntimeError):  # noqa: N818
     pass
 
 
