@@ -59,71 +59,71 @@ class TaigaAPI:
     :param auth_type: authentication type identifier
     """
 
-    def __init__(
-        self, host="https://api.taiga.io", token=None, token_type="Bearer", tls_verify=True, auth_type="normal"
-    ):
+    def __init__(self, host='https://api.taiga.io', token=None, token_type=
+        'Bearer', tls_verify=True, auth_type='normal'):
         self.host = host
         self.token = token
-        self.token_refresh = None
         self.token_type = token_type
         self.tls_verify = tls_verify
         self.auth_type = auth_type
-        if not self.tls_verify:
-            requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
-        if token:
-            self.raw_request = RequestMaker("/api/v1", self.host, self.token, self.token_type, self.tls_verify)
-            self._init_resources()
+        self.token_refresh = None
+        self._rm = RequestMaker(self.host, self.token, self.token_type, 
+                              self.tls_verify, self.auth_type)
+        self._init_resources()
 
     def _init_resources(self):
-        self.projects = Projects(self.raw_request)
-        self.user_stories = UserStories(self.raw_request)
-        self.user_story_attachments = UserStoryAttachments(self.raw_request)
-        self.users = Users(self.raw_request)
-        self.swimlanes = SwimLanes(self.raw_request)
-        self.issues = Issues(self.raw_request)
-        self.issue_attachments = IssueAttachments(self.raw_request)
-        self.tasks = Tasks(self.raw_request)
-        self.task_attachments = TaskAttachments(self.raw_request)
-        self.milestones = Milestones(self.raw_request)
-        self.severities = Severities(self.raw_request)
-        self.roles = Roles(self.raw_request)
-        self.points = Points(self.raw_request)
-        self.issue_statuses = IssueStatuses(self.raw_request)
-        self.issue_types = IssueTypes(self.raw_request)
-        self.issue_attributes = IssueAttributes(self.raw_request)
-        self.task_attributes = TaskAttributes(self.raw_request)
-        self.user_story_attributes = UserStoryAttributes(self.raw_request)
-        self.task_statuses = TaskStatuses(self.raw_request)
-        self.priorities = Priorities(self.raw_request)
-        self.user_story_statuses = UserStoryStatuses(self.raw_request)
-        self.wikipages = WikiPages(self.raw_request)
-        self.wikilinks = WikiLinks(self.raw_request)
-        self.history = History(self.raw_request)
-        self.webhooks = Webhooks(self.raw_request)
-        self.epics = Epics(self.raw_request)
+        self.projects = Projects(self._rm)
+        self.users = Users(self._rm)
+        self.issues = Issues(self._rm)
+        self.tasks = Tasks(self._rm)
+        self.user_stories = UserStories(self._rm)
+        self.milestones = Milestones(self._rm)
+        self.points = Points(self._rm)
+        self.roles = Roles(self._rm)
+        self.severities = Severities(self._rm)
+        self.priorities = Priorities(self._rm)
+        self.issue_statuses = IssueStatuses(self._rm)
+        self.task_statuses = TaskStatuses(self._rm)
+        self.user_story_statuses = UserStoryStatuses(self._rm)
+        self.swimlanes = SwimLanes(self._rm)
+        self.issue_types = IssueTypes(self._rm)
+        self.issue_attributes = IssueAttributes(self._rm)
+        self.task_attributes = TaskAttributes(self._rm)
+        self.user_story_attributes = UserStoryAttributes(self._rm)
+        self.issue_attachments = IssueAttachments(self._rm)
+        self.task_attachments = TaskAttachments(self._rm)
+        self.user_story_attachments = UserStoryAttachments(self._rm)
+        self.history = History(self._rm)
+        self.wiki_pages = WikiPages(self._rm)
+        self.wiki_links = WikiLinks(self._rm)
+        self.webhooks = Webhooks(self._rm)
+        self.epics = Epics(self._rm)
 
     def me(self):
         """
         Get a :class:`taiga.models.models.User` representing me
         """
-        return self.users.get("me")
+        return self.users.get('me')
 
-    def search(self, project, text=""):
+    def search(self, project, text=''):
         """
         Search in your Taiga.io instance
 
         :param project: the project id
         :param text: the query of your search
         """
-        result = self.raw_request.get("search", query={"project": project, "text": text})
-        result = result.json()
+        params = {'project': project, 'text': text}
         search_result = SearchResult()
-        search_result.count = result["count"]
-        search_result.tasks = self.tasks.parse_list(result["tasks"])
-        search_result.issues = self.issues.parse_list(result["issues"])
-        search_result.user_stories = self.user_stories.parse_list(result["userstories"])
-        search_result.wikipages = self.wikipages.parse_list(result["wikipages"])
-        search_result.epics = self.epics.parse_list(result["epics"])
+        response = self._rm.get('/search', params=params)
+        data = response.json()
+        
+        search_result.count = data.get('count', 0)
+        search_result.tasks = data.get('tasks', [])
+        search_result.issues = data.get('issues', [])
+        search_result.user_stories = data.get('userstories', [])
+        search_result.wikipages = data.get('wikipages', [])
+        search_result.epics = data.get('epics', [])
+        
         return search_result
 
     def auth(self, username, password):
@@ -133,21 +133,19 @@ class TaigaAPI:
         :param username: your username
         :param password: your password
         """
-        headers = {"Content-type": "application/json"}
-        payload = {"type": self.auth_type, "username": username, "password": password}
-        try:
-            full_url = utils.urljoin(self.host, "/api/v1/auth")
-            response = requests.post(full_url, data=json.dumps(payload), headers=headers, verify=self.tls_verify)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "POST")
-        if response.status_code != 200:
-            raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
-        self.token = response.json()["auth_token"]
-        self.token_refresh = response.json()["refresh"]
-        self.raw_request = RequestMaker("/api/v1", self.host, self.token, "Bearer", self.tls_verify)
-        self._init_resources()
+        data = {
+            'type': 'normal',
+            'username': username,
+            'password': password
+        }
+        response = self._rm.post('/auth', payload=data)
+        data = response.json()
+        self.token = data['auth_token']
+        self.token_refresh = data.get('refresh', None)
+        self._rm.token = self.token
+        return self.token
 
-    def auth_app(self, app_id, app_secret, auth_code, state=""):
+    def auth_app(self, app_id, app_secret, auth_code, state=''):
         """
         Authenticate an app
 
@@ -155,40 +153,21 @@ class TaigaAPI:
         :param app_secret: the app secret
         :param auth_code: the app auth code
         """
-        headers = {"Content-type": "application/json"}
-        payload = {"application": app_id, "auth_code": auth_code, "state": state}
-        try:
-            full_url = utils.urljoin(self.host, "/api/v1/application-tokens/validate")
-            response = requests.post(full_url, data=json.dumps(payload), headers=headers, verify=self.tls_verify)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "POST")
-        if response.status_code != 200:
-            raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
-        cyphered_token = response.json().get("cyphered_token", "")
-        if cyphered_token:
-            from jwkest.jwe import JWE
-            from jwkest.jwk import SYMKey
+        data = {
+            'type': 'app',
+            'app_id': app_id,
+            'app_secret': app_secret,
+            'auth_code': auth_code,
+            'state': state
+        }
+        response = self._rm.post('/auth', payload=data)
+        data = response.json()
+        self.token = data['auth_token']
+        self.token_refresh = data.get('refresh', None)
+        self._rm.token = self.token
+        return self.token
 
-            sym_key = SYMKey(key=app_secret, alg="A128KW")
-            data, success = JWE().decrypt(cyphered_token, keys=[sym_key]), True
-            if isinstance(data, tuple):
-                data, success = data
-            try:
-                self.token = json.loads(data.decode("utf-8")).get("token", None)
-            except ValueError:  # pragma: no cover
-                self.token = None
-            if not success:
-                self.token = None
-        else:
-            self.token = None
-
-        if self.token is None:
-            raise exceptions.TaigaRestException(full_url, 400, "INVALID TOKEN", "POST")
-
-        self.raw_request = RequestMaker("/api/v1", self.host, self.token, "Application", self.tls_verify)
-        self._init_resources()
-
-    def refresh_token(self, token_refresh=""):
+    def refresh_token(self, token_refresh=''):
         """
         Refresh auth token.
 
@@ -196,21 +175,16 @@ class TaigaAPI:
 
         :param token_refresh: the refresh token to be used to refresh api token
         """
-        if not token_refresh:
-            if self.token_refresh:
-                token_refresh = self.token_refresh
-            else:
-                raise ValueError("Refresh token not set")
-        headers = {"Content-type": "application/json"}
-        payload = {"refresh": token_refresh}
-        try:
-            full_url = utils.urljoin(self.host, "/api/v1/auth/refresh")
-            response = requests.post(full_url, data=json.dumps(payload), headers=headers, verify=self.tls_verify)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "NETWORK ERROR", "POST")
-        if response.status_code != 200:
-            raise exceptions.TaigaRestException(full_url, response.status_code, response.text, "POST")
-        self.token = response.json()["auth_token"]
-        self.token_refresh = response.json()["refresh"]
-        self.raw_request = RequestMaker("/api/v1", self.host, self.token, "Bearer", self.tls_verify)
-        self._init_resources()
+        refresh_token = token_refresh or self.token_refresh
+        if not refresh_token:
+            raise exceptions.TaigaException('No refresh token available')
+            
+        data = {
+            'refresh': refresh_token
+        }
+        response = self._rm.post('/auth/refresh', payload=data)
+        data = response.json()
+        self.token = data['auth_token']
+        self.token_refresh = data.get('refresh', None)
+        self._rm.token = self.token
+        return self.token
