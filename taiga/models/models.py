@@ -993,7 +993,8 @@ class Issue(CustomAttributeResource, CommentableResource):
 class Issues(ListResource):
     instance = Issue
 
-    def create(self, project, subject, priority, status, issue_type, severity, **attrs):
+    def create(self, project, subject, priority, status, issue_type, severity,
+        **attrs):
         """
         Create a new :class:`Task`.
 
@@ -1005,16 +1006,14 @@ class Issues(ListResource):
         :param severity: severity of :class:`Issue`
         :param attrs: optional attributes of :class:`Task`
         """
-        attrs.update(
-            {
-                "project": project,
-                "subject": subject,
-                "priority": priority,
-                "status": status,
-                "type": issue_type,
-                "severity": severity,
-            }
-        )
+        attrs.update({
+            "project": project,
+            "subject": subject,
+            "priority": priority,
+            "status": status,
+            "type": issue_type,
+            "severity": severity
+        })
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, priority, status, issue_type, severity, **attrs):
