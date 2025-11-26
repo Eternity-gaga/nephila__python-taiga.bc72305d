@@ -21,7 +21,7 @@ class MoveOnDestroyMixinObject:
     """
 
     def delete(self, move_to_id):
-        return super().delete(query={"moveTo": move_to_id})
+        return super().delete(query={})
 
 
 class CommentableResource(InstanceResource):
