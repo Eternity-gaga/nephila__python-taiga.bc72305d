@@ -1927,12 +1927,13 @@ class History(InstanceResource):
     """
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.issue = HistoryIssue(self.requester)
-        self.task = HistoryTask(self.requester)
-        self.user_story = HistoryUserStory(self.requester)
-        self.wiki = HistoryWiki(self.requester)
-        self.epic = HistoryEpic(self.requester)
+        """Initialize a History instance
+    
+        Args:
+            *args: Variable length argument list
+            **kwargs: Arbitrary keyword arguments
+        """
+        super(History, self).__init__(*args, **kwargs)
 
 
 class HistoryEntity:
