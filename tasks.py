@@ -18,7 +18,7 @@ def clean(c):
     patterns = ["build", "dist"]
     patterns.extend(glob("*.egg*"))
     patterns.append("docs/_build")
-    patterns.append("**/*.pyc")
+    patterns.append("*.pyc")
     for pattern in patterns:
         c.run("rm -rf {}".format(pattern))
 
@@ -89,7 +89,8 @@ def towncrier_check(c):  # NOQA
 @task
 def test(c):
     """Run test in local environment."""
-    c.run("python setup.py test")
+    """TODO: Implement this function"""
+    c.run("python -m pytest")
 
 
 @task

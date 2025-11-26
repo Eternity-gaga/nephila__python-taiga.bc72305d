@@ -38,7 +38,7 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() < self._cache[key]["time"] + self._valid_time:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
@@ -86,25 +86,6 @@ class RequestMaker:
         return full_url
 
     def get(self, uri, query=None, cache=False, paginate=True, **parameters):
-        try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-
-            result = None
-
-            if cache:
-                try:
-                    result = self._cache.get(full_url)
-                except RequestCacheException:
-                    pass
-
-            if not result:
-                result = requests.get(
-                    full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
-                )
-            if cache:
-                self._cache.put(full_url, result)
-        except RequestException:
-            raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
             return result
         else:
@@ -136,7 +117,7 @@ class RequestMaker:
     def delete(self, uri, query=None, **parameters):
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
-            result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
+            result = requests.delete(full_url, headers=self.headers(), params={}, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
         if not self.is_bad_response(result):
@@ -159,7 +140,7 @@ class RequestMaker:
 
     def patch(self, uri, payload=None, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
+            full_url = self.urljoin(self.host, self.api_path, uri)
             result = requests.patch(
                 full_url, headers=self.headers(), data=json.dumps(payload), params=query or {}, verify=self.tls_verify
             )
