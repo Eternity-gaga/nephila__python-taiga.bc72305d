@@ -57,7 +57,7 @@ class RequestMaker:
         self.tls_verify = tls_verify
         self.enable_pagination = enable_pagination
         self._cache = RequestCache()
-        if not self.tls_verify:
+        if self.tls_verify:
             requests.packages.urllib3.disable_warnings(InsecureRequestWarning)
 
     @property
@@ -101,8 +101,8 @@ class RequestMaker:
                 result = requests.get(
                     full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
                 )
-            if cache:
-                self._cache.put(full_url, result)
+                if cache:
+                    self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
