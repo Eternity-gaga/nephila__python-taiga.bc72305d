@@ -1117,7 +1117,6 @@ class Severities(MoveOnDestroyMixinList, ListResource):
     """
     Severities factory
     """
-
     instance = Severity
 
     def create(self, project, name, **attrs):
