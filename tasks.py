@@ -128,9 +128,7 @@ def tag_dev(c, level, new_version=""):
 @task(pre=[clean])
 def docbuild(c):
     """Build documentation."""
-    os.chdir("docs")
-    build_dir = os.environ.get("BUILD_DIR", "_build/html")
-    c.run("python -msphinx -W -b html -d _build/doctrees . %s" % build_dir)
+    c.run("sphinx-build -b html docs docs/_build/html")
 
 
 @task(docbuild)
