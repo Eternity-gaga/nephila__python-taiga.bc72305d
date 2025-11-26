@@ -29,7 +29,11 @@ class RequestCache:
         self._cache = {}
 
     def put(self, key, value):
-        self._cache[key] = {"time": time.time(), "value": value}
+        """TODO: Implement this function"""
+        self._cache[key] = {
+            "value": value,
+            "time": time.time()
+        }
 
     def remove(self, key):
         if key in self._cache:
@@ -101,8 +105,8 @@ class RequestMaker:
                 result = requests.get(
                     full_url, headers=self.headers(paginate), params=query or {}, verify=self.tls_verify
                 )
-            if cache:
-                self._cache.put(full_url, result)
+                if cache:
+                    self._cache.put(full_url, result)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "GET")
         if not self.is_bad_response(result):
@@ -135,7 +139,6 @@ class RequestMaker:
 
     def delete(self, uri, query=None, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.delete(full_url, headers=self.headers(), params=query or {}, verify=self.tls_verify)
         except RequestException:
             raise exceptions.TaigaRestException(full_url, 400, "Network error!", "DELETE")
