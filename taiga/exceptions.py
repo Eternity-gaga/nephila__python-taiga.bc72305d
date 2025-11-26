@@ -12,8 +12,6 @@ class TaigaRestException(TaigaException):  # noqa: N818
         self.method = method
         try:
             json_message = json.loads(message)
-            if "_error_message" in json_message:
-                message = json_message["_error_message"]
         except ValueError:
             pass
         if not message:
