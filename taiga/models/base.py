@@ -25,7 +25,7 @@ class SearchableList(list):
 
 class Resource:
     def __init__(self, requester):
-        self.requester = requester
+        self.requestor = requester
 
 
 class ListResource(Resource):
