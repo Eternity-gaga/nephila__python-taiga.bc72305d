@@ -93,7 +93,8 @@ class ListResource(Resource):
         return self.instance.parse(self.requester, response.json())
 
     def delete(self, resource_id, query=None):
-        self.requester.delete("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id, query=query)
+        if resource_id:
+            self.requester.delete("/{endpoint}/{id}", endpoint=self.instance.endpoint, id=resource_id, query=query)
         return self
 
     def _new_resource(self, **attrs):
