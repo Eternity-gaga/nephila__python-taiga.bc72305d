@@ -68,7 +68,7 @@ class CustomAttributeResource(InstanceResource):
 
     def _get_attributes(self, cache=False):
         response = self.requester.get(
-            "/{endpoint}/custom-attributes-values/{id}", endpoint=self.endpoint, id=self.id, cache=cache
+            "/{endpoint}/custom-attribute-values/{id}", endpoint=self.endpoint, id=self.id, cache=cache
         )
         return response.json()
 
