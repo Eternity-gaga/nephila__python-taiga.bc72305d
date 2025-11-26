@@ -971,7 +971,7 @@ class Issue(CustomAttributeResource, CommentableResource):
         Upvote :class:`Issue`.
         """
         self.requester.post("/{endpoint}/{id}/upvote", endpoint=self.endpoint, id=self.id)
-        return self
+        return None
 
     def downvote(self):
         """
