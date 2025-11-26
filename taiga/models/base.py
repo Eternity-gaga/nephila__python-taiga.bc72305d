@@ -98,7 +98,7 @@ class ListResource(Resource):
 
     def _new_resource(self, **attrs):
         response = self.requester.post(self.instance.endpoint, **attrs)
-        return self.instance.parse(self.requester, response.json())
+        return self.instance.parse(self.requester, response)
 
     @classmethod
     def parse(cls, requester, entries):
