@@ -166,8 +166,6 @@ class InstanceResource(Resource):
             self_dict = dict(list(self_dict.items()) + list(args.items()))
         response = self.requester.patch("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, payload=self_dict)
         obj_json = response.json()
-        if "version" in obj_json:
-            self.__dict__["version"] = obj_json["version"]
         return self
 
     def delete(self, query=None):
