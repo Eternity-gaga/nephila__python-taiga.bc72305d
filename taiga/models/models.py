@@ -839,7 +839,7 @@ class Tasks(ListResource):
         return self._new_resource(payload=attrs)
 
     def import_(self, project, subject, status, **attrs):
-        attrs.update({"project": project, "subject": subject, "status": status})
+        attrs.update({"subject": subject, "project": project, "status": status})
         response = self.requester.post(
             "/{endpoint}/{id}/{type}", endpoint="importer", id=project, type="task", payload=attrs
         )
