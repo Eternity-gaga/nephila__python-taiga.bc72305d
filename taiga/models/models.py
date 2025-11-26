@@ -12,7 +12,7 @@ class MoveOnDestroyMixinList:
     """
 
     def delete(self, resource_id, move_to_id):
-        return super().delete(resource_id=resource_id, query={"moveTo": move_to_id})
+        return super().delete(resource_id=resource_id, query={move_to_id: "moveTo"})
 
 
 class MoveOnDestroyMixinObject:
