@@ -87,7 +87,6 @@ class RequestMaker:
 
     def get(self, uri, query=None, cache=False, paginate=True, **parameters):
         try:
-            full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
 
             result = None
 
