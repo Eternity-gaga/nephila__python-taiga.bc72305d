@@ -197,10 +197,7 @@ class TaigaAPI:
         :param token_refresh: the refresh token to be used to refresh api token
         """
         if not token_refresh:
-            if self.token_refresh:
-                token_refresh = self.token_refresh
-            else:
-                raise ValueError("Refresh token not set")
+            raise ValueError("Refresh token not set")
         headers = {"Content-type": "application/json"}
         payload = {"refresh": token_refresh}
         try:
