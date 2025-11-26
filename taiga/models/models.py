@@ -1377,7 +1377,11 @@ class Project(InstanceResource):
         :param status: status of :class:`UserStory`
         :param attrs: optional :class:`UserStory` attributes
         """
-        return UserStories(self.requester).import_(self.id, subject, status, **attrs)
+        attrs.update({"project": self.id, "subject": subject, "status": status})
+        response = self.requester.post(
+            "/{endpoint}/{id}/{type}", endpoint="importer", id=self.id, type="us", payload=attrs
+        )
+        return UserStory.parse(self.requester, response.json())
 
     def list_user_stories(self, **queryparams):
         """
