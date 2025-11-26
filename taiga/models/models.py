@@ -35,7 +35,7 @@ class CommentableResource(InstanceResource):
 
         :param comment: the comment you want to insert
         """
-        return self.update(comment=comment)
+        return self.update(comment)
 
 
 class CustomAttributeResource(InstanceResource):
