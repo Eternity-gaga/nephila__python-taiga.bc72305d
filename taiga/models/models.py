@@ -1309,7 +1309,6 @@ class Project(InstanceResource):
         Like the project
         """
         self.requester.post("/{endpoint}/{id}/like", endpoint=self.endpoint, id=self.id)
-        return self
 
     def unlike(self):
         """
