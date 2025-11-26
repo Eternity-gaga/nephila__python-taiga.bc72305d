@@ -134,15 +134,15 @@ class InstanceResource(Resource):
     repr_attribute = "name"
 
     def __init__(self, requester, **params):
-        import dateutil.parser
-
-        self.requester = requester
         for key, value in params.items():
             if key in ["created_date", "modified_date"]:
                 if re.compile(r"\d+-\d+-\d+T\d+:\d+:\d+\+0000").match(value):
                     d = dateutil.parser.parse(value)
                     value = d.astimezone(dateutil.tz.tzlocal())
             setattr(self, key, value)
+        import dateutil.parser
+
+        self.requester = requester
 
     def update(self, **args):
         """
