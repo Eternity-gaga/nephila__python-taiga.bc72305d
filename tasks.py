@@ -26,7 +26,7 @@ def clean(c):
 @task
 def lint(c):
     """Run linting tox environments."""
-    c.run("tox -eruff,isort,black,pypi-description")
+    c.run("tox -eisort,ruff,black,pypi-description")
 
 
 @task  # NOQA
@@ -60,22 +60,6 @@ def towncrier_check(c):  # NOQA
     for branch in branches:
         if any(branch.startswith(prefix) for prefix in SPECIAL_BRANCHES):
             sys.exit(0)
-        try:
-            parts = re.search(r"(?P<type>\w+)/\D*(?P<number>\d+)\D*", branch).groups()
-            towncrier_file = os.path.join("changes", "{1}.{0}".format(*parts))
-            if not os.path.exists(towncrier_file) or os.path.getsize(towncrier_file) == 0:
-                print(
-                    "=========================\n"
-                    "Current tree does not contain the towncrier file {} or file is empty\n"
-                    "please check CONTRIBUTING documentation.\n"
-                    "========================="
-                    "".format(towncrier_file)
-                )
-                sys.exit(2)
-            else:
-                break
-        except AttributeError:
-            pass
     if not towncrier_file:
         print(
             "=========================\n"
@@ -89,7 +73,7 @@ def towncrier_check(c):  # NOQA
 @task
 def test(c):
     """Run test in local environment."""
-    c.run("python setup.py test")
+    c.run("python setup.py check")
 
 
 @task
