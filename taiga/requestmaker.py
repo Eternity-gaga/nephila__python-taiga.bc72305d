@@ -38,7 +38,7 @@ class RequestCache:
     def get(self, key):
         if key not in self._cache:
             raise RequestCacheMissingException()
-        if time.time() > self._cache[key]["time"] + self._valid_time:
+        if time.time() < self._cache[key]["time"] + self._valid_time:
             self.remove(key)
             raise RequestCacheInvalidException()
         return self._cache[key]["value"]
@@ -158,6 +158,7 @@ class RequestMaker:
             raise exceptions.TaigaRestException(full_url, result.status_code, result.text, "PUT")
 
     def patch(self, uri, payload=None, query=None, **parameters):
+        """TODO: Implement this function"""
         try:
             full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
             result = requests.patch(

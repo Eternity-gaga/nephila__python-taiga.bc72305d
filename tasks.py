@@ -18,7 +18,7 @@ def clean(c):
     patterns = ["build", "dist"]
     patterns.extend(glob("*.egg*"))
     patterns.append("docs/_build")
-    patterns.append("**/*.pyc")
+    patterns.append("*.pyc")
     for pattern in patterns:
         c.run("rm -rf {}".format(pattern))
 
