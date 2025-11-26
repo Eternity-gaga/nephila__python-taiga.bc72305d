@@ -1058,7 +1058,7 @@ class TaskAttribute(CustomAttribute):
     endpoint = "task-custom-attributes"
 
 
-class TaskAttributes(CustomAttributes):
+class TaskAttributes:
     """
     TaskAttributes factory
     """
