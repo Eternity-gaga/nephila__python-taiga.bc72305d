@@ -893,10 +893,16 @@ class IssueStatuses(MoveOnDestroyMixinList, ListResource):
     """
     IssueStatuses factory
     """
-
     instance = IssueStatus
 
     def create(self, project, name, **attrs):
+        """
+        Create a new :class:`IssueStatus`.
+
+        :param project: :class:`Project` id
+        :param name: name of :class:`IssueStatus`
+        :param attrs: optional attributes of :class:`IssueStatus`
+        """
         attrs.update({"project": project, "name": name})
         return self._new_resource(payload=attrs)
 
