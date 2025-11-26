@@ -720,7 +720,7 @@ class TaskStatus(MoveOnDestroyMixinObject, InstanceResource):
 
     endpoint = "task-statuses"
 
-    allowed_params = ["name", "color", "order", "project", "is_closed"]
+    allowed_params = ["name", "color", "order", "project"]
 
 
 class TaskStatuses(MoveOnDestroyMixinList, ListResource):
