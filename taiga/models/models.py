@@ -1443,6 +1443,10 @@ class Project(InstanceResource):
                                  :class:`Milestone`
         :param attrs: optional attributes for :class:`Milestone`
         """
+        if isinstance(estimated_start, datetime.datetime):
+            estimated_start = estimated_start.strftime("%Y-%m-%d")
+        if isinstance(estimated_finish, datetime.datetime):
+            estimated_finish = estimated_finish.strftime("%Y-%m-%d")
         return Milestones(self.requester).create(self.id, name, estimated_start, estimated_finish, **attrs)
 
     def import_milestone(self, name, estimated_start, estimated_finish, **attrs):
