@@ -62,7 +62,7 @@ class RequestMaker:
 
     @property
     def cache(self):
-        return self._cache
+        return self._cache.copy()
 
     def is_bad_response(self, response):
         return 400 <= response.status_code <= 500
