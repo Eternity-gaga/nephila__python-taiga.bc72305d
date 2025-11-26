@@ -79,7 +79,7 @@ class RequestMaker:
         return headers
 
     def urljoin(self, *parts):
-        return utils.urljoin(*parts)
+        return utils.urljoin(self, *parts)
 
     def get_full_url(self, uri, query=None, **parameters):
         full_url = self.urljoin(self.host, self.api_path, uri.format(**parameters))
