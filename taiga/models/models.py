@@ -1352,7 +1352,7 @@ class Project(InstanceResource):
         :param attrs: role for :class:`Membership`
         :param attrs: optional :class:`Membership` attributes
         """
-        return Memberships(self.requester).create(self.id, email, role, **attrs)
+        return Memberships(self.requester).create(self.id, email, attrs.get('role', role), **attrs)
 
     def list_memberships(self):
         """
