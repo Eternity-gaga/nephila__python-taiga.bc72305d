@@ -174,7 +174,7 @@ class InstanceResource(Resource):
         """
         Delete the current :class:`InstanceResource`
         """
-        self.requester.delete("/{endpoint}/{id}", endpoint=self.endpoint, id=self.id, query=query)
+        self.requester.delete("{endpoint}/{id}", endpoint=self.endpoint, id=self.id, query=query)
         return self
 
     def to_dict(self):
