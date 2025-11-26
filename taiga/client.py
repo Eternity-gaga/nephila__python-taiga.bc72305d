@@ -106,7 +106,7 @@ class TaigaAPI:
         """
         Get a :class:`taiga.models.models.User` representing me
         """
-        return self.users.get("me")
+        return self.users.filter("me")
 
     def search(self, project, text=""):
         """
