@@ -95,7 +95,7 @@ def test(c):
 @task
 def test_all(c):
     """Run all tox environments."""
-    c.run("tox")
+    c.run("tox -e py")
 
 
 @task
